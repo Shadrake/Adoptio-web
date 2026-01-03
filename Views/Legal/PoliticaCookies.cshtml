@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Política de Cookies";
+}
+
+<style>
+    .legal-page {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+        .legal-page h1 {
+            font-size: 32px;
+            color: #D36B5E;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .legal-page h2 {
+            font-size: 22px;
+            color: #D36B5E;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .legal-page p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .legal-page ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .legal-page li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .legal-page table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .legal-page th {
+            background-color: #D36B5E;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .legal-page td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .legal-page strong {
+            color: #D36B5E;
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 24px;
+        background-color: #D36B5E;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+        .back-link:hover {
+            background-color: #E59F71;
+        }
+</style>
+
+<div class="legal-page">
+    <h1>Política de Cookies</h1>
+
+    <p><strong>Última actualización:</strong> @DateTime.Now.ToString("dd/MM/yyyy")</p>
+
+    <h2>1. ¿Qué son las cookies?</h2>
+    <p>Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas nuestro sitio web. Nos ayudan a mejorar tu experiencia de navegación y a ofrecer servicios personalizados.</p>
+
+    <h2>2. Tipos de cookies que utilizamos</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Cookie</th>
+                <th>Finalidad</th>
+                <th>Duración</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cookies técnicas</strong></td>
+                <td>Necesarias para el funcionamiento del sitio web (inicio de sesión, carrito, etc.)</td>
+                <td>Sesión</td>
+            </tr>
+            <tr>
+                <td><strong>Cookies de sesión</strong></td>
+                <td>Mantienen tu sesión activa mientras navegas</td>
+                <td>Sesión</td>
+            </tr>
+            <tr>
+                <td><strong>Cookies de preferencias</strong></td>
+                <td>Recuerdan tus preferencias (idioma, filtros, etc.)</td>
+                <td>1 año</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Cookies de terceros</h2>
+    <p>Nuestro sitio web puede utilizar cookies de terceros para servicios específicos:</p>
+    <ul>
+        <li><strong>Pasarelas de pago:</strong> Para procesar donaciones de forma segura</li>
+        <li><strong>Google Maps:</strong> Para mostrar ubicaciones de protectoras</li>
+    </ul>
+
+    <h2>4. Cookies que NO utilizamos</h2>
+    <p>En Adoptio <strong>NO</strong> utilizamos:</p>
+    <ul>
+        <li>Cookies de publicidad</li>
+        <li>Cookies de análisis de terceros (Google Analytics, etc.)</li>
+        <li>Cookies de redes sociales</li>
+    </ul>
+
+    <h2>5. Gestión de cookies</h2>
+    <p>Puedes configurar tu navegador para rechazar cookies o eliminar las existentes:</p>
+    <ul>
+        <li><strong>Chrome:</strong> Configuración → Privacidad y seguridad → Cookies</li>
+        <li><strong>Firefox:</strong> Opciones → Privacidad y seguridad → Cookies</li>
+        <li><strong>Safari:</strong> Preferencias → Privacidad → Cookies</li>
+        <li><strong>Edge:</strong> Configuración → Privacidad → Cookies</li>
+    </ul>
+    <p><strong>Nota:</strong> Desactivar las cookies técnicas puede afectar al funcionamiento del sitio web.</p>
+
+    <h2>6. Consentimiento</h2>
+    <p>Al navegar por nuestro sitio web y aceptar el banner de cookies, consientes el uso de las cookies descritas en esta política.</p>
+
+    <h2>7. Más información</h2>
+    <p>Para cualquier duda sobre nuestra política de cookies, contacta con nosotros en: <strong>privacidad@adoptio.es</strong></p>
+
+    <a asp-controller="Home" asp-action="Index" class="back-link">← Volver al inicio</a>
+</div>

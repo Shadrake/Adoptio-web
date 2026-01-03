@@ -1,0 +1,242 @@
+﻿@model ProyectoAnimales.Models.ViewModels.ProtectoraListViewModel
+
+@{
+    ViewData["Title"] = "Protectoras";
+}
+
+<style>
+    .protectora-page {
+        margin-top: 0;
+        background: linear-gradient(to bottom, #F8E7C9 0%, #FFC98B 100%);
+        min-height: calc(100vh - 60px);
+        padding-bottom: 60px;
+    }
+
+    .protectora-hero {
+        background-color: #FFC98B;
+        padding: 32px 48px;
+        text-align: center;
+    }
+
+        .protectora-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+    .protectora-filtros {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 30px 30px;
+    }
+
+    .filtro-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .filtro-grupo {
+        width: 100%;
+        max-width: 600px;
+    }
+
+        .filtro-grupo label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #D36B5E;
+            margin-bottom: 8px;
+        }
+
+        .filtro-grupo select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 2px solid #D36B5E;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .filtro-grupo select:hover {
+                border-color: #E59F71;
+            }
+
+            .filtro-grupo select:focus {
+                outline: none;
+                border-color: #F4C27A;
+                box-shadow: 0 0 0 3px rgba(211, 107, 94, 0.1);
+            }
+
+    .btn-buscar {
+        padding: 12px 48px;
+        background-color: #D36B5E;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+    }
+
+        .btn-buscar:hover {
+            background-color: #E59F71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+        }
+
+    .protectoras-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 30px 40px;
+    }
+
+    .protectoras-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .protectora-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+        .protectora-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+    .protectora-imagen {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        background: #f0f0f0;
+        overflow: hidden;
+    }
+
+        .protectora-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .protectora-footer {
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #D36B5E 0%, #E59F71 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .protectora-nombre {
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        margin: 0;
+        text-align: center;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+        font-size: 18px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @@media (max-width: 768px) {
+        .protectoras-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .protectora-hero {
+            padding: 24px 20px;
+        }
+
+            .protectora-hero h1 {
+                font-size: 28px;
+            }
+    }
+
+    @@media (max-width: 480px) {
+        .protectoras-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="protectora-page">
+    <div class="protectora-hero">
+        <h1>Encuentra Protectoras</h1>
+    </div>
+
+    <div class="protectora-filtros">
+        <form method="get" asp-action="ListaProtectora" class="filtro-container">
+            <div class="filtro-grupo">
+                <label for="idProvincia">Provincia</label>
+                <select name="idProvincia" id="idProvincia">
+                    <option value="">Todas las provincias</option>
+                    @foreach (var provincia in Model.Provincias)
+                    {
+                        <option value="@provincia.IdProvincia" selected="@(Model.IdProvinciaSeleccionada == provincia.IdProvincia)">
+                            @provincia.NombreProvincia
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn-buscar">Buscar</button>
+        </form>
+    </div>
+
+    <div class="protectoras-section">
+        @if (Model.Protectoras.Any())
+        {
+            <div class="protectoras-grid">
+                @foreach (var protectora in Model.Protectoras)
+                {
+                    <a href="@Url.Action("DetallesProtectora", "Protectora", new { id = protectora.IdProtectora })" class="protectora-card">
+                        <div class="protectora-imagen">
+                            @if (protectora.Imagen != null)
+                            {
+                                <img src="@Url.Action("ObtenerImagenProtectora", "Protectora", new { id = protectora.IdProtectora })"
+                                     alt="@protectora.Nombre" />
+                            }
+                            else
+                            {
+                                <img src="/images/default/protectora-default.jpg" alt="@protectora.Nombre" />
+                            }
+                        </div>
+                        <div class="protectora-footer">
+                            <h3 class="protectora-nombre">@protectora.Nombre</h3>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="no-results">
+                <p>No se encontraron protectoras con los filtros seleccionados.</p>
+            </div>
+        }
+    </div>
+</section>

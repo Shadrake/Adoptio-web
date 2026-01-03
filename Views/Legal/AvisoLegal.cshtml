@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "Aviso Legal";
+}
+
+<style>
+    .legal-page {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+        .legal-page h1 {
+            font-size: 32px;
+            color: #D36B5E;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .legal-page h2 {
+            font-size: 22px;
+            color: #D36B5E;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .legal-page p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .legal-page ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .legal-page li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .legal-page strong {
+            color: #D36B5E;
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 24px;
+        background-color: #D36B5E;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+        .back-link:hover {
+            background-color: #E59F71;
+        }
+</style>
+
+<div class="legal-page">
+    <h1>Aviso Legal</h1>
+
+    <p><strong>Última actualización:</strong> @DateTime.Now.ToString("dd/MM/yyyy")</p>
+
+    <h2>1. Información General</h2>
+    <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:</p>
+
+    <ul>
+        <li><strong>Titular:</strong> Adoptio</li>
+        <li><strong>Domicilio:</strong> Carrer de Berlin, 67</li>
+        <li><strong>Email:</strong> contacto@adoptio.es</li>
+        <li><strong>Teléfono:</strong> +34 6336123876</li>
+    </ul>
+
+    <h2>2. Objeto</h2>
+    <p>El presente aviso legal regula el uso y utilización del sitio web www.adoptio.es, del cual es titular Adoptio.</p>
+    <p>La navegación por el sitio web atribuye la condición de usuario del mismo e implica la aceptación plena de todas las disposiciones incluidas en este Aviso Legal.</p>
+
+    <h2>3. Servicios</h2>
+    <p>A través de este sitio web se facilita a los usuarios el acceso y utilización de diversos servicios relacionados con la adopción de animales:</p>
+    <ul>
+        <li>Información sobre animales disponibles para adopción</li>
+        <li>Contacto con protectoras de animales</li>
+        <li>Sistema de donaciones a protectoras registradas</li>
+        <li>Registro de usuarios y protectoras</li>
+    </ul>
+
+    <h2>4. Responsabilidad</h2>
+    <p>El titular no se hace responsable de la veracidad de la información publicada por las protectoras registradas en la plataforma. Los usuarios deben verificar directamente con las protectoras la disponibilidad y estado de los animales.</p>
+
+    <h2>5. Propiedad Intelectual</h2>
+    <p>Todos los contenidos del sitio web, incluyendo textos, imágenes, diseño gráfico y código fuente, están protegidos por derechos de propiedad intelectual. Queda prohibida su reproducción, distribución o modificación sin autorización expresa.</p>
+
+    <h2>6. Protección de Datos</h2>
+    <p>Para más información sobre cómo tratamos tus datos personales, consulta nuestra <a asp-controller="Legal" asp-action="PoliticaPrivacidad">Política de Privacidad</a>.</p>
+
+    <h2>7. Legislación Aplicable</h2>
+    <p>El presente aviso legal se rige por la legislación española. Para cualquier controversia será de aplicación la legislación española, sometiéndose las partes a los Juzgados y Tribunales del domicilio del usuario.</p>
+
+    <a asp-controller="Home" asp-action="Index" class="back-link">← Volver al inicio</a>
+</div>
+

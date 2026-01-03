@@ -1,0 +1,198 @@
+﻿@{
+    ViewData["Title"] = "Registro";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        :root {
+            --coral-energy: #D36B5E;
+            --warn-honey: #F8E7C9;
+            --peachy-vibes: #E59F71;
+            --sunset: #FFC98B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, var(--warn-honey) 0%, var(--sunset) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .register-container {
+            background-color: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+        }
+
+        .register-logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+            .register-logo img {
+                width: 70%;
+                height: 70%;
+                object-fit: contain;
+            }
+
+        .register-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+            .close-btn:hover {
+                background: rgba(255, 255, 255, 0.5);
+                transform: rotate(90deg);
+            }
+
+        .tabs {
+            display: flex;
+            background-color: var(--warn-honey);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+            .tab-btn.active {
+                background-color: white;
+                color: var(--coral-energy);
+                border-bottom: 3px solid var(--coral-energy);
+            }
+
+            .tab-btn:hover:not(.active) {
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+
+        .tab-content {
+            padding: 30px;
+        }
+
+            .tab-content h3 {
+                text-align: center;
+                margin-bottom: 25px;
+                color: var(--coral-energy);
+                font-size: 18px;
+                font-weight: 600;
+            }
+
+        .selection-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-type {
+            padding: 18px;
+            background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+        }
+
+            .btn-type:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+            }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <button type="button" class="close-btn" onclick="window.location.href='@Url.Action("Index", "Home")'">&times;</button>
+
+        <div class="register-header">
+            <div class="register-logo">
+                <img src="~/images/AdoptioLogo.png" alt="Adoptio Logo" />
+            </div>
+            <h1 class="register-title">Adoptio</h1>
+        </div>
+
+        <div class="tabs">
+            <a href="@Url.Action("Login", "Account")" class="tab-btn">LOG IN</a>
+            <span class="tab-btn active">REGISTER</span>
+        </div>
+
+        <div class="tab-content">
+            <h3>Selecciona una opción</h3>
+            <div class="selection-buttons">
+                <a href="@Url.Action("RegistroUsuario", "Account")" class="btn-type">Registro Usuario</a>
+                <a href="@Url.Action("RegistroProtectora", "Account")" class="btn-type">Registro Protectora</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

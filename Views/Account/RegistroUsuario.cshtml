@@ -1,0 +1,366 @@
+﻿@model UsuarioRegisterViewModel
+@{
+    ViewData["Title"] = "Registro Usuario";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+        :root {
+            --coral-energy: #D36B5E;
+            --warn-honey: #F8E7C9;
+            --peachy-vibes: #E59F71;
+            --sunset: #FFC98B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--warn-honey) 0%, var(--sunset) 100%);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+        }
+
+        .registro-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .registro-container {
+            background-color: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .registro-header {
+            background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+            .logo-placeholder img {
+                width: 70%;
+                height: 70%;
+                object-fit: contain;
+            }
+
+        .registro-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-close-custom {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            line-height: 1;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+            .btn-close-custom:hover {
+                background: rgba(255, 255, 255, 0.5);
+                transform: rotate(90deg);
+            }
+
+        .registro-tabs {
+            display: flex;
+            background-color: var(--warn-honey);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 14px;
+            background-color: transparent;
+            border: none;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+            .tab-button:hover {
+                background-color: rgba(255, 255, 255, 0.5);
+                color: #666;
+            }
+
+            .tab-button.active {
+                background-color: white;
+                color: var(--coral-energy);
+                border-bottom: 3px solid var(--coral-energy);
+            }
+
+        .registro-body {
+            padding: 30px;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+            .registro-body::-webkit-scrollbar {
+                width: 8px;
+            }
+
+            .registro-body::-webkit-scrollbar-track {
+                background: #f0f0f0;
+            }
+
+            .registro-body::-webkit-scrollbar-thumb {
+                background: var(--peachy-vibes);
+                border-radius: 4px;
+            }
+
+                .registro-body::-webkit-scrollbar-thumb:hover {
+                    background: var(--coral-energy);
+                }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 6px;
+                color: #333;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+            .form-control:focus, .form-select:focus {
+                outline: none;
+                border-color: var(--coral-energy);
+                box-shadow: 0 0 0 3px rgba(211, 107, 94, 0.1);
+            }
+
+        .btn-primary-custom {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+        }
+
+            .btn-primary-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+            }
+
+        .text-danger {
+            color: #d32f2f;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+            .login-link a {
+                color: var(--coral-energy);
+                font-size: 14px;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+                .login-link a:hover {
+                    text-decoration: underline;
+                }
+
+        .alert {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .alert-danger {
+            background-color: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+        }
+    </style>
+</head>
+<body>
+    <div class="registro-wrapper">
+        <div class="registro-container">
+            <div class="registro-header">
+                <button type="button" class="btn-close-custom" onclick="window.location.href='@Url.Action("Login")'">&times;</button>
+                <div class="logo-placeholder">
+                    <img src="~/images/AdoptioLogo.png" alt="Logo Adoptio" />
+                </div>
+                <h2>Adoptio</h2>
+            </div>
+
+            <div class="registro-tabs">
+                <a asp-action="Login" class="tab-button">LOG IN</a>
+                <span class="tab-button active">REGISTER</span>
+            </div>
+
+            <div class="registro-body">
+                @if (ViewData.ModelState.Count > 0 && !ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>⚠️ Errores de validación:</strong>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <form asp-action="RegistroUsuario" method="post">
+                    <div class="form-group">
+                        <label asp-for="Nombre">Nombre/s</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej: Juan" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Apellidos">Apellidos</label>
+                        <input asp-for="Apellidos" class="form-control" placeholder="Ej: García López" />
+                        <span asp-validation-for="Apellidos" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Telefono">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="Ej: 612345678" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email">Correo electrónico</label>
+                        <input asp-for="Email" class="form-control" type="email" placeholder="tu@email.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Direccion">Dirección</label>
+                        <input asp-for="Direccion" class="form-control" placeholder="Calle, número, piso..." />
+                        <span asp-validation-for="Direccion" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CodigoPostal">Código Postal</label>
+                        <input asp-for="CodigoPostal" class="form-control" maxlength="5" placeholder="08001" />
+                        <span asp-validation-for="CodigoPostal" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="FechaNacimiento">Fecha de nacimiento</label>
+                        <input asp-for="FechaNacimiento" class="form-control" type="date" />
+                        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Contrasena">Contraseña</label>
+                        <input asp-for="Contrasena" type="password" class="form-control" placeholder="Mínimo 6 caracteres" />
+                        <span asp-validation-for="Contrasena" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RepitaContrasena">Repita la contraseña</label>
+                        <input asp-for="RepitaContrasena" type="password" class="form-control" placeholder="Repite tu contraseña" />
+                        <span asp-validation-for="RepitaContrasena" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom">Crear Cuenta</button>
+                </form>
+
+                <div class="login-link">
+                    <a asp-action="Login">← Ya tengo cuenta, iniciar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
+
+

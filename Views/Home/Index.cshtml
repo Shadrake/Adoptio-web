@@ -1,0 +1,840 @@
+﻿@model ProyectoAnimales.Models.ViewModels.AnimalListViewModel
+
+@{
+    ViewData["Title"] = "Página inicial";
+}
+
+<style>
+    :root {
+        --coral-energy: #D36B5E;
+        --warn-honey: #F8E7C9;
+        --peachy-vibes: #E59F71;
+        --sunset: #FFC98B;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* HERO - ADOPTA TU MEJOR AMIGO */
+    .home-hero {
+        background: linear-gradient(135deg, var(--sunset) 0%, var(--peachy-vibes) 100%);
+        padding: 70px 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .home-hero-text {
+        max-width: 520px;
+        color: white;
+        flex-shrink: 0;
+    }
+
+        .home-hero-text h1 {
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .home-hero-text p {
+            font-size: 18px;
+            margin: 0;
+            opacity: 0.95;
+        }
+
+    .home-hero-img {
+        width: 450px;
+        height: 320px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        flex-shrink: 0;
+    }
+
+        .home-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    /* SECCIÓN DE FILTROS */
+    .home-filters-section {
+        background-color: var(--warn-honey);
+        padding: 45px 30px;
+    }
+
+    .home-filters-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .home-search-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .home-field-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+        .home-field-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #D36B5E;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .home-field-group select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 2px solid #D36B5E;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: auto;
+            line-height: 1.5;
+        }
+
+            .home-field-group select option {
+                padding: 8px;
+                color: #333;
+            }
+
+            .home-field-group select:hover {
+                border-color: #E59F71;
+            }
+
+            .home-field-group select:focus {
+                outline: none;
+                border-color: #D36B5E;
+                box-shadow: 0 0 0 3px rgba(211, 107, 94, 0.1);
+            }
+
+    .home-search-actions {
+        text-align: center;
+    }
+
+    .btn-search {
+        padding: 12px 48px;
+        background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+    }
+
+        .btn-search:hover {
+            background-color: #E59F71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+        }
+
+    /* ADOPCIONES URGENTES */
+    .home-urgent-section {
+        background: linear-gradient(135deg, var(--peachy-vibes) 0%, var(--sunset) 100%);
+        padding: 60px 30px;
+    }
+
+    .home-urgent-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .home-urgent-section h2 {
+        text-align: center;
+        font-size: 36px;
+        color: white;
+        margin-bottom: 40px;
+        font-weight: 700;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .home-urgent-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .home-arrow-btn {
+        background: white;
+        border: 2px solid var(--coral-energy);
+        color: var(--coral-energy);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 22px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+
+        .home-arrow-btn:hover:not(:disabled) {
+            background: var(--coral-energy);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .home-arrow-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+    .home-urgent-track {
+        display: flex;
+        gap: 20px;
+        overflow: hidden;
+        scroll-behavior: smooth;
+        flex: 1;
+    }
+
+    .home-urgent-card {
+        flex: 0 0 280px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+
+        .home-urgent-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+    .home-urgent-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .animals-card-photo {
+        background-color: #f0f0f0;
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .animals-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .animals-card-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+    }
+
+    .animals-card-text p {
+        margin: 0;
+        font-size: 15px;
+        color: white;
+        font-weight: 600;
+    }
+
+        .animals-card-text p:last-child {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 3px;
+            opacity: 0.95;
+        }
+
+    .urgent-tag {
+        background-color: rgba(255, 255, 255, 0.9);
+        color: var(--coral-energy);
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .btn-more-urgent {
+        display: inline-block;
+        padding: 12px 28px;
+        background: white;
+        color: var(--coral-energy);
+        border: 2px solid white;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+        display: block;
+        width: fit-content;
+    }
+
+        .btn-more-urgent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            background: var(--coral-energy);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* PROTECTORAS COLABORADORAS */
+    .home-protectoras-section {
+        background-color: var(--warn-honey);
+        padding: 60px 30px;
+    }
+
+    .home-protectoras-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home-protectoras-img {
+        width: 550px;
+        height: 380px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+        .home-protectoras-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .home-protectoras-text {
+        max-width: 450px;
+        text-align: center;
+    }
+
+        .home-protectoras-text h3 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--coral-energy);
+            margin: 0 0 30px 0;
+        }
+
+    .btn-protectoras {
+        padding: 14px 40px;
+        background: linear-gradient(135deg, var(--coral-energy) 0%, var(--peachy-vibes) 100%);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+        display: inline-block;
+    }
+
+        .btn-protectoras:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+
+    /* NUEVAS AMISTADES */
+    .home-friends-section {
+        background: linear-gradient(135deg, var(--sunset) 0%, var(--warn-honey) 100%);
+        padding: 60px 30px;
+    }
+
+    .home-friends-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .home-friends-section h2 {
+        text-align: center;
+        font-size: 36px;
+        color: var(--coral-energy);
+        margin-bottom: 40px;
+        font-weight: 700;
+    }
+
+    .home-friends-grid {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .home-friend-square {
+        width: 100%;
+        max-width: 700px;
+        aspect-ratio: 2 / 1;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        border-radius: 16px;
+        overflow: hidden;
+        background: white;
+        display: flex;
+    }
+
+    .home-friend-text {
+        width: 50%;
+        padding: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+    }
+
+        .home-friend-text p {
+            margin: 0;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #333;
+        }
+
+    .home-friend-image {
+        width: 50%;
+        height: 100%;
+    }
+
+        .home-friend-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home-friend-image .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #eee, #ddd);
+        }
+
+    /* RESPONSIVE */
+    @@media (max-width: 1200px) {
+        .home-hero {
+            gap: 40px;
+            padding: 60px 30px;
+        }
+
+        .home-hero-text h1 {
+            font-size: 34px;
+        }
+
+        .home-hero-img {
+            width: 380px;
+            height: 280px;
+        }
+
+        .home-search-bar {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 900px) {
+        .home-hero {
+            flex-direction: column;
+            padding: 50px 20px;
+            gap: 30px;
+        }
+
+        .home-hero-text {
+            text-align: center;
+        }
+
+            .home-hero-text h1 {
+                font-size: 32px;
+                white-space: normal;
+            }
+
+        .home-hero-img {
+            width: 100%;
+            max-width: 450px;
+            height: 280px;
+        }
+
+        .home-search-bar {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .home-protectoras-container {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .home-protectoras-img {
+            width: 100%;
+            max-width: 550px;
+            height: 350px;
+        }
+
+        .home-friend-square {
+            flex-direction: column;
+            aspect-ratio: 1 / 1;
+            max-width: 450px;
+        }
+
+        .home-friend-text,
+        .home-friend-image {
+            width: 100%;
+            height: 50%;
+        }
+
+        .home-friend-text {
+            padding: 25px;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .home-hero-text h1 {
+            font-size: 26px;
+        }
+
+        .home-hero-text p {
+            font-size: 16px;
+        }
+
+        .home-search-bar {
+            grid-template-columns: 1fr;
+        }
+
+        .home-urgent-card {
+            flex: 0 0 240px;
+        }
+
+        .home-urgent-section h2,
+        .home-friends-section h2,
+        .home-protectoras-text h3 {
+            font-size: 28px;
+        }
+    }
+
+    /* Ocultar datos de amistades */
+    .home-friends-data {
+        display: none;
+    }
+</style>
+
+<!-- HERO - ADOPTA TU MEJOR AMIGO -->
+<section class="home-hero">
+    <div class="home-hero-text">
+        <h1>ADOPTA TU MEJOR AMIGO</h1>
+        <p>Encuentra animales en adopción cerca de ti.</p>
+    </div>
+
+    <div class="home-hero-img">
+        <img src="~/images/mejor_amigo.jpg" alt="Adopta tu mejor amigo" />
+    </div>
+</section>
+
+<!-- FILTROS DE BÚSQUEDA -->
+<section class="home-filters-section">
+    <div class="home-filters-container">
+        <form method="get" asp-controller="Animal" asp-action="Animales">
+            <div class="home-search-bar">
+                <div class="home-field-group">
+                    <label>Animal</label>
+                    <select name="idTipoAnimal">
+                        <option value="">Todos</option>
+                        @if (Model?.TiposAnimal != null)
+                        {
+                            foreach (var tipo in Model.TiposAnimal)
+                            {
+                                <option value="@tipo.IdTipoAnimal">@tipo.TipoAnimal</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Tamaño</label>
+                    <select name="idTamano">
+                        <option value="">Todos</option>
+                        @if (Model?.Tamanos != null)
+                        {
+                            foreach (var tamano in Model.Tamanos)
+                            {
+                                <option value="@tamano.IdTamano">@tamano.Tamano</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Sexo</label>
+                    <select name="idSexo">
+                        <option value="">Todos</option>
+                        @if (Model?.Sexos != null)
+                        {
+                            foreach (var sexo in Model.Sexos)
+                            {
+                                <option value="@sexo.IdSexo">@sexo.Sexo</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Edad</label>
+                    <select name="rangoEdad">
+                        <option value="">Todas</option>
+                        <option value="0-1">0 - 1 año</option>
+                        <option value="1-8">1 - 8 años</option>
+                        <option value="8+">+8 años</option>
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Provincia</label>
+                    <select name="idProvincia">
+                        <option value="">Todas</option>
+                        @if (Model?.Provincias != null)
+                        {
+                            foreach (var provincia in Model.Provincias)
+                            {
+                                <option value="@provincia.IdProvincia">@provincia.NombreProvincia</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="home-search-actions">
+                <button type="submit" class="btn-search">Buscar</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+<!-- ADOPCIONES URGENTES -->
+<section class="home-urgent-section">
+    <div class="home-urgent-container">
+        <h2>Adopciones urgentes</h2>
+
+        <div class="home-urgent-wrapper">
+            <button class="home-arrow-btn" id="urgentPrev" aria-label="Anterior">←</button>
+
+            <div class="home-urgent-track" id="urgentTrack">
+                @if (Model?.Animales != null && Model.Animales.Any())
+                {
+                    foreach (var a in Model.Animales)
+                    {
+                        <div class="home-urgent-card">
+                            <a asp-controller="Animal" asp-action="DetallesMascota" asp-route-id="@a.IdAnimal" class="home-urgent-link">
+                                <div class="animals-card-photo">
+                                    @if (a.Imagen != null)
+                                    {
+                                        <img src="@Url.Action("ObtenerImagenAnimal", "Animal", new { id = a.IdAnimal })" alt="@a.Nombre" />
+                                    }
+                                </div>
+                                <div class="animals-card-bottom">
+                                    <div class="animals-card-text">
+                                        <p>@a.Nombre</p>
+                                        <p>@(a.Edad.HasValue ? $"{a.Edad} años" : "Edad desconocida")</p>
+                                    </div>
+                                    <span class="urgent-tag">Urgente</span>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="text-align:center;width:100%;color:white;">No hay adopciones urgentes por el momento.</p>
+                }
+            </div>
+
+            <button class="home-arrow-btn" id="urgentNext" aria-label="Siguiente">→</button>
+        </div>
+
+        <a asp-controller="Animal" asp-action="Animales" asp-route-idEstadoSalud="6" class="btn-more-urgent">
+            Más adopciones urgentes
+        </a>
+    </div>
+</section>
+
+<!-- PROTECTORAS COLABORADORAS -->
+<section class="home-protectoras-section">
+    <div class="home-protectoras-container">
+        <div class="home-protectoras-img">
+            <img src="~/images/protectoras.jpg" alt="Protectoras Colaboradoras" />
+        </div>
+
+        <div class="home-protectoras-text">
+            <h3>PROTECTORAS COLABORADORAS</h3>
+            <a asp-controller="Protectora" asp-action="ListaProtectora" class="btn-protectoras">
+                Ver protectoras
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- NUEVAS AMISTADES -->
+<section class="home-friends-section">
+    <div class="home-friends-container">
+        <h2>Nuevas amistades</h2>
+
+        <div class="home-friends-grid">
+            <button class="home-arrow-btn" id="friendsPrev" aria-label="Anterior">←</button>
+
+            <div class="home-friend-square">
+                <div class="home-friend-text" id="friendText">
+                    <p>Cargando...</p>
+                </div>
+                <div class="home-friend-image" id="friendImage">
+                    <div class="placeholder"></div>
+                </div>
+            </div>
+
+            <button class="home-arrow-btn" id="friendsNext" aria-label="Siguiente">→</button>
+        </div>
+
+        <!-- Datos ocultos -->
+        <div class="home-friends-data">
+            @if (Model?.AdoptadosConTexto != null && Model.AdoptadosConTexto.Any())
+            {
+                foreach (var a in Model.AdoptadosConTexto)
+                {
+                    var imgUrl = a.Imagen != null ? Url.Action("ObtenerImagenAnimal", "Animal", new { id = a.IdAnimal }) : "";
+                    <div class="home-friend-item"
+                         data-text="@a.TextoAdoptado"
+                         data-img-url="@imgUrl"
+                         data-name="@a.Nombre">
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<script>
+    // Carrusel de Adopciones Urgentes
+    (function() {
+        const track = document.getElementById('urgentTrack');
+        const prevBtn = document.getElementById('urgentPrev');
+        const nextBtn = document.getElementById('urgentNext');
+
+        if (!track) return;
+
+        function getCardWidth() {
+            const card = track.querySelector('.home-urgent-card');
+            if (!card) return track.clientWidth;
+            return card.offsetWidth + 20;
+        }
+
+        function updateButtons() {
+            if (track.scrollWidth <= track.clientWidth) {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                return;
+            }
+
+            prevBtn.disabled = track.scrollLeft <= 0;
+            const maxScrollLeft = track.scrollWidth - track.clientWidth;
+            nextBtn.disabled = track.scrollLeft >= maxScrollLeft - 1;
+        }
+
+        prevBtn.addEventListener('click', function() {
+            track.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', function() {
+            track.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+        });
+
+        track.addEventListener('scroll', updateButtons);
+        window.addEventListener('resize', updateButtons);
+        updateButtons();
+    })();
+
+    (function () {
+        const items = Array.from(document.querySelectorAll('.home-friend-item'));
+        const imgContainer = document.getElementById('friendImage');
+        const textContainer = document.getElementById('friendText');
+        const prevBtn = document.getElementById('friendsPrev');
+        const nextBtn = document.getElementById('friendsNext');
+
+        if (!items || items.length === 0) {
+            if (imgContainer) imgContainer.innerHTML = '<div class="placeholder"></div>';
+            if (textContainer) textContainer.innerHTML = '<p>No hay nuevas amistades por ahora.</p>';
+            if (prevBtn) prevBtn.disabled = true;
+            if (nextBtn) nextBtn.disabled = true;
+            return;
+        }
+
+        let idx = 0;
+
+        function render() {
+            const item = items[idx];
+            const text = item.getAttribute('data-text') || '';
+            const img = item.getAttribute('data-img-url') || '';
+            const name = item.getAttribute('data-name') || 'animal';
+
+            const safeText = text.replace(/\r?\n/g, '<br/>');
+            if (textContainer) textContainer.innerHTML = '<p>' + safeText + '</p>';
+
+            if (img) {
+                if (imgContainer) imgContainer.innerHTML = '<img src="' + img + '" alt="Foto de ' + name + '">';
+            } else {
+                if (imgContainer) imgContainer.innerHTML = '<div class="placeholder"></div>';
+            }
+
+            if (items.length <= 1) {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+                nextBtn.disabled = false;
+            }
+        }
+
+        prevBtn.addEventListener('click', function () {
+            if (items.length > 1) {
+                idx = (idx - 1 + items.length) % items.length;
+                render();
+            }
+        });
+
+        nextBtn.addEventListener('click', function () {
+            if (items.length > 1) {
+                idx = (idx + 1) % items.length;
+                render();
+            }
+        });
+
+        render();
+    })();
+</script>
+

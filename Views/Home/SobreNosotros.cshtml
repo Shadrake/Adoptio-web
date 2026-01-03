@@ -1,0 +1,812 @@
+﻿@{
+    ViewData["Title"] = "Sobre nosotros";
+
+    var socialLinks = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>>(System.StringComparer.OrdinalIgnoreCase)
+    {
+        ["Biel"] = new System.Collections.Generic.Dictionary<string, string>
+        {
+            ["LinkedIn"] = "https://www.linkedin.com/in/biel-aparicio/",
+            ["Gmail"] = "mailto:aparisiu.evolution@gmail.com",
+            ["GitHub"] = "https://github.com/AparisiuDev",
+            ["ArtStation"] = ""
+        },
+        ["Pau"] = new System.Collections.Generic.Dictionary<string, string>
+        {
+            ["LinkedIn"] = "https://www.linkedin.com/in/pau-gavilan8/",
+            ["Gmail"] = "mailto:elpaueto8@gmail.com",
+            ["GitHub"] = "https://github.com/paugavilan8",
+            ["ArtStation"] = ""
+        },
+        ["Abril"] = new System.Collections.Generic.Dictionary<string, string>
+        {
+            ["LinkedIn"] = "https://www.linkedin.com/in/abril-goicoechea-decima",
+            ["Gmail"] = "mailto:abril.goico@gmail.com",
+            ["GitHub"] = "https://github.com/Shadrake",
+            ["ArtStation"] = "https://shadrakeag.artstation.com"
+        },
+        ["Xènia"] = new System.Collections.Generic.Dictionary<string, string>
+        {
+            ["LinkedIn"] = "https://www.linkedin.com/in/xèniacastetsans/",
+            ["Gmail"] = "mailto:castetx@gmail.com",
+            ["GitHub"] = "https://github.com/xeniacastet-del",
+            ["ArtStation"] = ""
+        }
+    };
+
+    var socialLinksJson = System.Text.Json.JsonSerializer.Serialize(socialLinks);
+
+    var photoUrls = new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+    {
+        ["Biel"] = Url.Content("~/images/team/biel.png"),
+        ["Pau"] = Url.Content("~/images/team/pau.png"),
+        ["Abril"] = Url.Content("~/images/team/abril.png"),
+        ["Xènia"] = Url.Content("~/images/team/xenia.png")
+    };
+    var photoUrlsJson = System.Text.Json.JsonSerializer.Serialize(photoUrls);
+
+    var teamTexts = new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+    {
+        ["Biel"] = "Soy un desarrollador junior full stack, enfocado en entregar proyectos, aplicaciones y juegos de alta calidad tanto en el frontend como en el backend. Me apasiona aprender continuamente y mejorar mis habilidades mientras construyo soluciones completas y bien diseñadas.",
+        ["Abril"] = "Soy artista 2D y 3D con experiencia en programación, apasionada por el diseño, la tecnología y los proyectos con corazón. Me dedico a crear experiencias visuales y digitales con sentido, y en este proyecto he querido aportar mi creatividad para ayudar a que los animales encuentren un hogar seguro y responsable.",
+        ["Pau"] = "Soy Pau, un chico con más de 4 años de experiencia en el sector de la informática. Actualmente me estoy desarrollando como analista de datos y programador .NET. Espero que os guste nuestro proyecto.",
+        ["Xènia"] = "Desarrolladora junior en C#.NET en transición hacia QA Testing, con alta motivación por la tecnología y el aprendizaje continuo. Aportando una base sólida en trato humano y gestión de situaciones exigentes, quiero seguir formándome y creciendo, uniendo mi vocación por las personas con el mundo tech."
+    };
+    var teamTextsJson = System.Text.Json.JsonSerializer.Serialize(teamTexts);
+}
+<style>
+    :root {
+        --coral-energy: #D36B5E;
+        --peachy-vibes: #E59F71;
+        --golden-glow: #F4C27A;
+        --sunset: #FFC98B;
+        --warm-honey: #F8E7C9;
+        --bg-hero: var(--golden-glow);
+        --bg-body: var(--peachy-vibes);
+        --bg-team: var(--warm-honey);
+        --header-offset: 130px;
+        --text: #111;
+        --ease: cubic-bezier(.2,.8,.2,1);
+        --t: 220ms;
+        --focus: rgba(211,107,94,.45);
+        --radius-card: 22px;
+        --card-bg: rgba(255,255,255,.62);
+        --card-border: rgba(0,0,0,.10);
+        --card-shadow: 0 14px 34px rgba(0,0,0,.12);
+        --card-shadow-hover: 0 18px 44px rgba(0,0,0,.16);
+        --shadow-img: 0 12px 26px rgba(0,0,0,.14);
+        --titlebar-h: 160px;
+    }
+
+    main {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        background: transparent !important;
+    }
+
+        main > .container,
+        main > .container-fluid {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+    .about-page {
+        margin-top: 0;
+        padding-top: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        color: var(--text);
+        overflow-x: hidden;
+    }
+
+    .about-hero {
+        background-color: var(--warm-honey);
+        background-image: none !important;
+        padding: 0 0 28px;
+    }
+
+    .about-hero-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 32px;
+        text-align: center;
+        position: relative;
+    }
+
+        .about-hero-inner::before {
+            content: "Sobre nosotros";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--titlebar-h);
+            box-sizing: border-box;
+            padding: 0;
+            line-height: 1;
+            font-size: 44px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.03em;
+            text-shadow: 0 2px 0 rgba(0,0,0,.12);
+            background: var(--sunset);
+            width: calc(100vw + 64px);
+            margin-left: calc(50% - 50vw - 32px);
+            margin-right: calc(50% - 50vw - 32px);
+            margin-top: 45px;
+            margin-bottom: 22px;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+        }
+
+        .about-hero-inner::after {
+            content: "";
+            display: none;
+        }
+
+    .about-main-title {
+        position: absolute !important;
+        left: -9999px !important;
+        top: auto !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+    }
+
+    .about-main-image {
+        margin: 10px auto 18px;
+        width: 100%;
+        max-width: 330px;
+        min-height: 140px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--card-shadow);
+        padding: 18px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: none !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+        .about-main-image:hover {
+            transform: none !important;
+            box-shadow: var(--card-shadow) !important;
+        }
+
+        .about-main-image:active {
+            transform: none !important;
+        }
+
+    .about-main-text {
+        max-width: 680px;
+        margin: 0 auto;
+        font-size: 18px;
+        line-height: 1.75;
+        color: black;
+        font-weight: 450;
+        letter-spacing: -0.01em;
+    }
+
+    .about-body {
+        background-color: var(--bg-body);
+        background-image: linear-gradient(180deg, rgba(244,194,122,.14), rgba(244,194,122,0));
+        padding: 22px 0 0;
+    }
+
+    .about-body-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 32px;
+    }
+
+    .about-row {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 32px;
+        align-items: center;
+        margin-bottom: 38px;
+    }
+
+    .about-section-title-small {
+        font-size: 24px;
+        font-weight: 850;
+        margin: 0 0 10px 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+
+    .about-section-text {
+        font-size: 18px;
+        line-height: 1.75;
+        margin: 0;
+        color: #fff;
+        font-weight: 450;
+        letter-spacing: -0.01em;
+    }
+
+    .about-square {
+        width: 100%;
+        min-height: 140px;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none !important;
+    }
+
+        .about-square:hover,
+        .about-square:active {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+    .about-row-values .about-text-col {
+        order: 1;
+    }
+
+    .about-row-values .about-square-col {
+        order: 2;
+    }
+
+    .about-row-objectives .about-square-col {
+        order: 1;
+    }
+
+    .about-row-objectives .about-text-col {
+        order: 2;
+    }
+
+    .about-img {
+        display: block;
+        object-fit: contain;
+        border-radius: 14px;
+        box-shadow: none;
+        filter: none;
+        transition: transform var(--t) var,--ease);
+        transform: translateZ(0);
+    }
+
+    .about-square .about-img {
+        box-shadow: var(--shadow-img);
+    }
+
+    .about-square .about-img {
+        width: min(240px, 78%);
+        height: auto;
+    }
+
+    .about-main-image .about-img {
+        width: min(240px, 78%);
+        height: auto;
+    }
+
+    .about-team {
+        background-color: var(--warm-honey);
+        background-image: none !important;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        width: 100vw;
+        padding: 28px 0 32px;
+        text-align: center;
+    }
+
+    .about-team-title {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 850;
+        letter-spacing: -0.02em;
+        color: color: #000;
+        margin: 8px auto 16px auto;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.70);
+        border: 1px solid rgba(0,0,0,.10);
+        box-shadow: 0 10px 22px rgba(0,0,0,.10);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        max-width: 900px;
+        box-sizing: border-box;
+    }
+
+    .about-team-nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+        gap: 12px;
+        box-sizing: border-box;
+    }
+
+    .about-arrow-btn {
+        border: 1px solid rgba(0,0,0,.10);
+        background: rgba(255,255,255,.75);
+        font-size: 20px;
+        cursor: pointer;
+        color: #000;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform var(--t) var,--ease), background-color var(--t) var,--ease), box-shadow var(--t) var,--ease), border-color var(--t) var,--ease);
+        flex: 0 0 auto;
+    }
+
+        .about-arrow-btn:hover {
+            background: rgba(255,255,255,.95);
+            box-shadow: 0 10px 22px rgba(0,0,0,.10);
+            border-color: rgba(211,107,94,.22);
+        }
+
+        .about-arrow-btn:active {
+            transform: scale(0.96);
+        }
+
+        .about-arrow-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--focus);
+        }
+
+    .about-team-nav-center {
+        flex: 1;
+        background: transparent;
+        border: none;
+        padding: 0;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        column-gap: 16px;
+        align-items: start;
+        min-width: 0;
+    }
+
+        .about-team-nav-center::before {
+            content: "";
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            width: 120px;
+            height: 120px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+            border: 1px solid rgba(0,0,0,.10);
+            box-shadow: 0 10px 22px rgba(0,0,0,.10);
+            align-self: start;
+            justify-self: start;
+        }
+
+        .about-team-nav-center.use-photo::before {
+            display: none;
+        }
+
+    .about-team-photo {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        width: 120px;
+        height: 120px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+        border: 1px solid rgba(0,0,0,.10);
+        box-shadow: 0 10px 22px rgba(0,0,0,.10);
+        align-self: start;
+        justify-self: start;
+        overflow: hidden;
+        display: block;
+    }
+
+        .about-team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .about-team-name {
+        grid-column: 2;
+        font-size: 20px;
+        font-weight: 850;
+        margin: 0 0 8px 0;
+        color: #000;
+        letter-spacing: -0.02em;
+    }
+
+    .about-team-text {
+        grid-column: 2;
+        margin: 0 0 12px 0;
+        font-size: 17px;
+        line-height: 1.7;
+        color: #000;
+        font-weight: 450;
+        letter-spacing: -0.01em;
+    }
+
+    .about-social-row {
+        grid-column: 2;
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: stretch;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .about-social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        border: 1px solid rgba(0,0,0,.10);
+        background-color: rgba(255,255,255,.86);
+        cursor: pointer;
+        border-radius: 999px;
+        min-height: 44px;
+        transition: transform var(--t) var,--ease), background-color var(--t) var,--ease), box-shadow var(--t) var,--ease), border-color var(--t) var,--ease);
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap;
+        text-decoration: none;
+        color: inherit;
+    }
+
+        .about-social-btn:hover {
+            background-color: rgba(255,255,255,.98);
+            box-shadow: 0 10px 22px rgba(0,0,0,.10);
+            border-color: rgba(211,107,94,.22);
+        }
+
+        .about-social-btn:active {
+            transform: scale(0.98);
+        }
+
+        .about-social-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--focus);
+        }
+
+    .about-icon {
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+    }
+
+        .about-icon svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+    @@media (max-width: 768px) {
+        .about-hero-inner,
+        .about-body-inner {
+            padding: 0 16px;
+        }
+
+        :root {
+            --titlebar-h: 132px;
+        }
+
+        .about-row {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-bottom: 34px;
+        }
+
+        .about-team-title {
+            font-size: 22px;
+            padding: 9px 16px;
+        }
+
+        .about-team-nav-row {
+            max-width: 680px;
+        }
+
+        .about-team-nav-center {
+            grid-template-columns: 1fr;
+        }
+
+            .about-team-nav-center::before {
+                grid-column: 1;
+                grid-row: 1;
+                width: 100%;
+                height: 120px;
+                margin-bottom: 12px;
+            }
+
+        .about-team-name, .about-team-text, .about-social-row {
+            grid-column: 1;
+        }
+
+        .about-social-row {
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .about-social-btn {
+            flex-direction: column;
+            gap: 6px;
+            padding: 12px 8px;
+            font-size: 12px;
+            white-space: normal;
+        }
+
+        .about-main-image {
+            max-width: 320px;
+            padding: 16px;
+        }
+
+        .about-square {
+            padding: 0 !important;
+        }
+
+        .about-main-text {
+            font-size: 16px;
+        }
+
+        .about-section-title-small {
+            font-size: 21px;
+        }
+
+        .about-section-text {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<section class="about-page">
+
+    <div class="about-hero">
+        <div class="about-hero-inner">
+
+            <h1 class="about-main-title">Sobre nosotros</h1>
+
+            <div class="about-main-image">
+                <img class="about-img"
+                     src="@Url.Content("~/images/animales/Sobre Nosotros/Sobre Nosotros.png")"
+                     alt="Ilustración del equipo" />
+            </div>
+
+            <p class="about-main-text">
+                Hemos creado esta web con una idea muy clara: facilitar adopciones responsables y dar visibilidad a animales que están esperando una segunda oportunidad.
+                Creemos que adoptar no es “llevarte una mascota”, sino crear un vínculo para toda la vida.
+                Por eso, cuidamos cada detalle para que el proceso sea más humano, sencillo y transparente, conectando a personas con protectoras
+                y con animales que necesitan un hogar seguro.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-body">
+        <div class="about-body-inner">
+
+            <div class="about-row about-row-values">
+                <div class="about-text-col">
+                    <h2 class="about-section-title-small">Valores</h2>
+                    <p class="about-section-text">
+                        Nuestro proyecto se basa en el respeto y el bienestar animal por encima de todo.
+                        Defendemos la adopción responsable, la empatía y la paciencia: cada animal tiene una historia y merece ser entendido.
+                        Apostamos por la transparencia en la información (salud, carácter, necesidades) y por educar con cariño:
+                        adoptar también es aprender, adaptarse y acompañar.
+                    </p>
+                </div>
+                <div class="about-square-col">
+                    <div class="about-square">
+                        <img class="about-img"
+                             src="@Url.Content("~/images/animales/Sobre Nosotros/Valores.png")"
+                             alt="Ilustración que representa valores" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-row about-row-objectives">
+                <div class="about-square-col">
+                    <div class="about-square">
+                        <img class="about-img"
+                             src="@Url.Content("~/images/animales/Sobre Nosotros/Objetivos.png")"
+                             alt="Ilustración que representa objetivos" />
+                    </div>
+                </div>
+                <div class="about-text-col">
+                    <h2 class="about-section-title-small">Objetivos</h2>
+                    <p class="about-section-text">
+                        Queremos que encontrar a tu compañero sea fácil, pero también consciente.
+                        Nuestro objetivo es crear un espacio claro donde puedas filtrar, conocer historias reales y contactar de forma directa,
+                        reduciendo abandonos y fomentando adopciones que encajen de verdad.
+                        Además, buscamos dar visibilidad a casos urgentes y promover una comunidad que apoye: adopción, acogida, donaciones y voluntariado.
+                    </p>
+                </div>
+            </div>
+
+            <section class="about-team">
+                <h2 class="about-team-title">El equipo</h2>
+
+                <div class="about-team-nav-row">
+                    <button id="aboutPrevBtn" class="about-arrow-btn" type="button" aria-label="Anterior">&#8592;</button>
+
+                    <div id="aboutTeamNavCenter" class="about-team-nav-center use-photo">
+                        <div class="about-team-photo">
+                            <img id="aboutTeamPhoto"
+                                 src="@(photoUrls.ContainsKey("Biel") ? photoUrls["Biel"] : "")"
+                                 alt="Foto de Biel" />
+                        </div>
+
+                        <h3 id="aboutTeamName" class="about-team-name">Biel</h3>
+                        <p class="about-team-text">
+                            Detrás de esta web hay cuatro personas con el mismo peso en el proyecto y un objetivo común: usar la tecnología para ayudar.
+                            Hemos trabajado en equipo para diseñar una experiencia sencilla, agradable y útil, donde lo importante sean los animales y sus historias.
+                            Creemos en los proyectos con propósito, y este es el nuestro: hacer que adoptar sea más fácil, más responsable y más humano.
+                        </p>
+
+                        <div id="aboutSocialRow" class="about-social-row">
+                            <a id="aboutLinkedInBtn" class="about-social-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <span class="about-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M4.5 9.5H7.5V20H4.5V9.5Z" fill="#0A66C2" />
+                                        <path d="M6 4C4.9 4 4 4.9 4 6C4 7.1 4.9 8 6 8C7.1 8 8 7.1 8 6C8 4.9 7.1 4 6 4Z" fill="#0A66C2" />
+                                        <path d="M10 9.5H13V11.1C13.5 10.2 14.6 9.3 16.3 9.3C19.1 9.3 20 11.1 20 13.8V20H17V14.4C17 13.1 17 11.9 15.5 11.9C13.9 11.9 13.7 13.1 13.7 14.3V20H10V9.5Z" fill="#0A66C2" />
+                                    </svg>
+                                </span>
+                                LinkedIn
+                            </a>
+
+                            <a id="aboutGmailBtn" class="about-social-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Gmail">
+                                <span class="about-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M4 7.5V18c0 .6.4 1 1 1h2V11.2L12 14.8l5-3.6V19h2c.6 0 1-.4 1-1V7.5l-8 6-8-6z" fill="#EA4335" />
+                                        <path d="M20 7.5V18c0 .6-.4 1-1 1h-2V11.2L20 7.5z" fill="#34A853" />
+                                        <path d="M4 7.5l3 3.7V19H5c-.6 0-1-.4-1-1V7.5z" fill="#4285F4" />
+                                        <path d="M4.6 6.4C4.8 6.2 5.1 6 5.4 6h13.2c.3 0 .6.2.8.4L12 12 4.6 6.4z" fill="#FBBC05" />
+                                    </svg>
+                                </span>
+                                Gmail
+                            </a>
+
+                            <a id="aboutGithubBtn" class="about-social-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <span class="about-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path fill="#111" d="M12 .5C5.7.5.8 5.4.8 11.8c0 4.7 3 8.7 7.2 10.1.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.1-3.5-1.1-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6-.8 1.9-1.3-.9-.1-1.8-.5-1.8-2 0-.4.1-.8.3-1.1-1-.1-2.1-.5-2.1-2.5 0-.6.2-1.1.6-1.5-.1-.1-.3-.7.1-1.7 0 0 .5-.2 1.8.6.5-.1 1-.2 1.5-.2.5 0 1 .1 1.5.2 1.3-.8 1.8-.6 1.8-.6.4 1 .2 1.6.1 1.7.4.4.6.9.6 1.5 0 2-1.1 2.4-2.1 2.5.3.3.5.7.5 1.4v2.1c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10.1C23.2 5.4 18.3.5 12 .5z" />
+                                    </svg>
+                                </span>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <button id="aboutNextBtn" class="about-arrow-btn" type="button" aria-label="Siguiente">&#8594;</button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const names = ["Biel", "Pau", "Abril", "Xènia"];
+        let index = 0;
+
+        const links = JSON.parse('@Html.Raw(socialLinksJson)');
+        const photos = JSON.parse('@Html.Raw(photoUrlsJson)');
+        const texts = JSON.parse('@Html.Raw(teamTextsJson)');
+
+        const nameEl = document.getElementById("aboutTeamName");
+        const prevBtn = document.getElementById("aboutPrevBtn");
+        const nextBtn = document.getElementById("aboutNextBtn");
+        const socialRow = document.getElementById("aboutSocialRow");
+        const linkedInBtn = document.getElementById("aboutLinkedInBtn");
+        const gmailBtn = document.getElementById("aboutGmailBtn");
+        const githubBtn = document.getElementById("aboutGithubBtn");
+        const photoEl = document.getElementById("aboutTeamPhoto");
+        const textEl = document.querySelector(".about-team-text");
+
+        function setHrefSafe(el, url) {
+            if (!el) return;
+            if (!url) {
+                el.removeAttribute("href");
+                el.setAttribute("aria-disabled", "true");
+                el.classList.add("disabled");
+            } else {
+                el.href = url;
+                el.removeAttribute("aria-disabled");
+                el.classList.remove("disabled");
+            }
+        }
+
+        function setPhotoSafe(url) {
+            if (!photoEl) return;
+            if (!url) {
+                photoEl.style.display = "none";
+                photoEl.removeAttribute("src");
+            } else {
+                photoEl.style.display = "";
+                photoEl.src = url;
+            }
+        }
+
+        function setTextSafe(name) {
+            if (!textEl) return;
+            const t = (texts && texts[name]) ? texts[name] : "";
+            if (t) textEl.textContent = t;
+        }
+
+        function updateSocialForName(name) {
+            if (!socialRow) return;
+
+            const data = links[name] || {};
+            setHrefSafe(linkedInBtn, data.LinkedIn || "");
+            setHrefSafe(gmailBtn, data.Gmail || "");
+            setHrefSafe(githubBtn, data.GitHub || "");
+
+            const artstationUrl = data.ArtStation || "";
+            const existingArt = document.getElementById("aboutArtstationBtn");
+
+            if (artstationUrl) {
+                if (!existingArt) {
+                    const a = document.createElement("a");
+                    a.className = "about-social-btn";
+                    a.id = "aboutArtstationBtn";
+                    a.href = artstationUrl;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.setAttribute("aria-label", "ArtStation");
+                    a.innerHTML = `
+                        <span class="about-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill="#3F3F3F" d="M12 2L2 20h20L12 2zm0 3.3 6.4 11.1H5.6L12 5.3zM11 9h2v6h-2V9z"/>
+                            </svg>
+                        </span>
+                        ArtStation
+                    `;
+                    socialRow.appendChild(a);
+                } else {
+                    existingArt.href = artstationUrl;
+                }
+            } else {
+                if (existingArt) existingArt.remove();
+            }
+
+            setPhotoSafe(photos[name] || "");
+        }
+
+        function render() {
+            const current = names[index];
+            nameEl.textContent = current;
+            updateSocialForName(current);
+            setTextSafe(current);
+        }
+
+        prevBtn.addEventListener("click", function () {
+            index = (index - 1 + names.length) % names.length;
+            render();
+        });
+
+        nextBtn.addEventListener("click", function () {
+            index = (index + 1) % names.length;
+            render();
+        });
+
+        render();
+    })();
+</script>

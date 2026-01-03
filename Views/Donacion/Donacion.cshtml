@@ -1,0 +1,381 @@
+﻿@model ProyectoAnimales.Models.Donacion
+@using System
+@using System.Collections.Generic
+@using System.Linq
+
+@{
+    var protectorList = ViewBag.Protectoras as IEnumerable<dynamic> ?? new List<dynamic>();
+    var protectora = protectorList.FirstOrDefault();
+    var protectoraImage = ViewBag.ProtectoraImage as byte[] ?? (protectora?.Imagen as byte[]);
+    string protectoraImageSrc = protectoraImage != null
+        ? "data:image/png;base64," + Convert.ToBase64String(protectoraImage)
+        : null;
+
+    var selectedProtectoraId = Model?.FkidProtectora?.ToString() ?? (protectora?.IdProtectora?.ToString() ?? "");
+    var protectoraName = protectora?.Nombre ?? ViewBag.ProtectoraNombre ?? "Protectora";
+}
+
+<style>
+    :root{
+        --bg: #F8E7C9;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --accent: #F4C27A;
+        --accent-dark: #D36B5E;
+        --radius:12px;
+        --shadow: 0 6px 18px rgba(15,23,42,0.08);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body { background:var(--bg); color:#111827; }
+
+    .container {
+        max-width:1100px;
+        margin:28px auto;
+        padding:20px;
+    }
+
+    .hero {
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap:20px;
+        align-items:center;
+        margin-bottom:20px;
+    }
+
+    .hero-card {
+        background: linear-gradient(90deg, rgba(14,165,233,0.08), rgba(96,165,250,0.04));
+        padding:22px;
+        border-radius:var(--radius);
+        box-shadow: var(--shadow);
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .hero h1 {
+        margin:0;
+        font-size:1.7rem;
+        line-height:1.05;
+        color:#0f172a;
+    }
+    .hero p { margin:0; color:var(--muted); }
+
+    .hero-visual {
+        width:100%;
+        height:200px;
+        border-radius:10px;
+        overflow:hidden;
+        background:linear-gradient(180deg,#fff,#f8fafc);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        box-shadow: 0 4px 12px rgba(2,6,23,0.06);
+    }
+    .hero-visual img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .layout {
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap:20px;
+        align-items:start;
+    }
+
+    .card {
+        background:var(--card);
+        border-radius:var(--radius);
+        padding:18px;
+        box-shadow: var(--shadow);
+    }
+
+    form .row { display:flex; gap:12px; }
+    .field { margin-bottom:12px; }
+    label { display:block; font-weight:600; margin-bottom:6px; color:#0f172a; font-size:0.95rem; }
+    input[type="number"], textarea, select, input[type="text"] {
+        width:100%;
+        padding:10px 12px;
+        border:1px solid #e6edf3;
+        border-radius:8px;
+        background:#fbfdff;
+        font-size:0.95rem;
+        color:#0b1220;
+    }
+    input[type="checkbox"] { transform:scale(1.05); margin-right:8px; }
+
+    .btn {
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        border:0;
+        padding:10px 14px;
+        border-radius:10px;
+        cursor:pointer;
+        font-weight:600;
+    }
+
+    .btn-primary {
+        background: linear-gradient(180deg,var(--accent), var(--accent-dark));
+        color:white;
+        box-shadow: 0 6px 18px rgba(6,95,142,0.12);
+    }
+
+    .btn-outline {
+        background:transparent;
+        border:1px solid #e6edf3;
+        color:#0f172a;
+    }
+
+    .summary {
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .summary .amount {
+        font-size:1.5rem;
+        font-weight:700;
+        color:#052f5f;
+    }
+    .summary .small { color:var(--muted); font-size:0.9rem; }
+
+    .input-error { color:#dc2626; font-size:0.85rem; margin-top:6px; display:none; }
+    .input-error.visible { display:block; }
+
+    .thankyou-overlay {
+        position:fixed;
+        inset:0;
+        background:rgba(2,6,23,0.6);
+        display:none;
+        align-items:center;
+        justify-content:center;
+        z-index:9999;
+    }
+    .thankyou-overlay.visible { display:flex; }
+    .thankyou-card {
+        background:var(--card);
+        color:#0f172a;
+        padding:20px 24px;
+        border-radius:12px;
+        text-align:center;
+        max-width:360px;
+        box-shadow: 0 10px 30px rgba(2,6,23,0.2);
+    }
+    .thankyou-card h2 { margin:0 0 8px 0; font-size:1.25rem; }
+    .thankyou-card p { margin:0 0 12px 0; color:var(--muted); }
+    .thankyou-close {
+        margin-top:8px;
+        display:inline-block;
+        background:transparent;
+        border:1px solid #e6edf3;
+        padding:8px 12px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:600;
+    }
+</style>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-card">
+            <h1>Apoya a las protectoras que más lo necesitan</h1>
+            <p>Tu donación ayuda a comprar alimentos, pagar veterinarios y mejorar las instalaciones. Estás donando a: <strong>@protectoraName</strong></p>
+
+            <div style="display:flex;gap:10px; margin-top:8px; align-items:center;">
+                <button class="btn btn-primary" id="quick-10" type="button">Donar 10€</button>
+                <button class="btn btn-outline" id="quick-25" type="button">Donar 25€</button>
+                <button class="btn btn-outline" id="quick-50" type="button">Donar 50€</button>
+                <div style="flex:1"></div>
+                <div class="small" style="font-size:0.9rem;">Pago seguro · Pasarela integrada</div>
+            </div>
+        </div>
+
+        <div class="hero-visual card" id="heroVisual">
+            @if (!string.IsNullOrEmpty(protectoraImageSrc))
+            {
+                <img id="heroImage" src="@protectoraImageSrc" alt="Imagen de @protectoraName" />
+            }
+            else
+            {
+                <div style="text-align:center;color:var(--muted);width:100%;">
+                    <svg width="120" height="90" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="120" height="90" fill="#f3f4f6" rx="8"></rect>
+                        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9ca3af" font-size="12">Imagen protectora</text>
+                    </svg>
+                    <div style="margin-top:8px;color:var(--muted);font-size:0.95rem;">@protectoraName</div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="card">
+            <form id="donationForm" onsubmit="return false;" novalidate>
+                <input type="hidden" id="protectoraId" name="protectoraId" value="@selectedProtectoraId" />
+
+                <div class="field">
+                    <label for="cantidad">Cantidad (€)</label>
+                    <input id="cantidad" name="cantidad" type="number" step="0.01" min="0.01" placeholder="Ej. 10.00" aria-describedby="cantidadError" required />
+                    <div id="cantidadError" class="input-error">Introduce una cantidad válida mayor que 0.</div>
+                </div>
+
+                <div class="field">
+                    <label for="mensaje">Mensaje (opcional)</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe un mensaje que acompañe tu donación..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label>
+                        <input type="checkbox" id="anonima" name="anonima" /> Donación anónima
+                    </label>
+                </div>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:10px;">
+                    <button type="button" id="btnPreview" class="btn btn-outline">Vista previa</button>
+                    <div style="flex:1"></div>
+                    <div class="small">Protectora: <strong>@protectoraName</strong></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card summary" aria-live="polite">
+            <div>
+                <div class="small">Resumen</div>
+                <div class="amount" id="summaryAmount">0,00 €</div>
+                <div class="small" id="summaryProtectora">Protectora: <strong>@protectoraName</strong></div>
+            </div>
+
+            <div style="margin-top:6px;">
+                <div class="small">Tu mensaje:</div>
+                <div id="summaryMessage" style="min-height:56px;color:var(--muted);">—</div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <button id="btnDirectSubmit" class="btn btn-primary" style="width:100%;">Donar ahora</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="thankyouOverlay" class="thankyou-overlay" role="dialog" aria-modal="true" aria-labelledby="thankyouTitle" aria-hidden="true">
+    <div class="thankyou-card" role="document">
+        <h2 id="thankyouTitle">Gracias por tu donación</h2>
+        <p id="thankyouMessage">Tu apoyo es muy valioso y ayuda directamente a las protectoras.</p>
+        <button id="thankyouClose" class="thankyou-close" type="button">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const cantidadEl = document.getElementById('cantidad');
+        const mensajeEl = document.getElementById('mensaje');
+        const anonimaEl = document.getElementById('anonima');
+        const protectoraIdEl = document.getElementById('protectoraId');
+        const summaryAmount = document.getElementById('summaryAmount');
+        const summaryProtectora = document.getElementById('summaryProtectora');
+        const summaryMessage = document.getElementById('summaryMessage');
+        const cantidadError = document.getElementById('cantidadError');
+        const btnPreview = document.getElementById('btnPreview');
+        const btnDirectSubmit = document.getElementById('btnDirectSubmit');
+
+        const thankyouOverlay = document.getElementById('thankyouOverlay');
+        const thankyouClose = document.getElementById('thankyouClose');
+
+        const serverProtectoraName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(protectoraName));
+
+        function formatCurrency(v) {
+            if (!v) return '0,00 €';
+            return parseFloat(v).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        }
+
+        function updateSummary() {
+            summaryAmount.textContent = formatCurrency(cantidadEl.value);
+            summaryProtectora.innerHTML = 'Protectora: <strong>' + serverProtectoraName + '</strong>';
+            summaryMessage.textContent = mensajeEl.value || '—';
+        }
+
+        cantidadEl.addEventListener('input', function () {
+            if (!this.value || parseFloat(this.value) <= 0) {
+                cantidadError.classList.add('visible');
+            } else {
+                cantidadError.classList.remove('visible');
+            }
+            updateSummary();
+        });
+
+        mensajeEl.addEventListener('input', updateSummary);
+
+        document.getElementById('quick-10').addEventListener('click', function () { cantidadEl.value = '10.00'; cantidadEl.dispatchEvent(new Event('input')); });
+        document.getElementById('quick-25').addEventListener('click', function () { cantidadEl.value = '25.00'; cantidadEl.dispatchEvent(new Event('input')); });
+        document.getElementById('quick-50').addEventListener('click', function () { cantidadEl.value = '50.00'; cantidadEl.dispatchEvent(new Event('input')); });
+
+        btnPreview.addEventListener('click', function () {
+            updateSummary();
+            alert('Vista previa:\n' + 'Cantidad: ' + (cantidadEl.value || '0') + ' €\nProtectora: ' + serverProtectoraName + '\nMensaje: ' + (mensajeEl.value || '—'));
+        });
+
+        function showThankYouPopup(callback) {
+            thankyouOverlay.classList.add('visible');
+            thankyouOverlay.setAttribute('aria-hidden', 'false');
+
+            const timeout = setTimeout(() => {
+                closeAndCallback();
+            }, 1800);
+
+            function closeAndCallback() {
+                clearTimeout(timeout);
+                thankyouOverlay.classList.remove('visible');
+                thankyouOverlay.setAttribute('aria-hidden', 'true');
+                if (typeof callback === 'function') {
+                    callback();
+                }
+            }
+
+            function onKey(e) {
+                if (e.key === 'Escape') {
+                    cleanup();
+                    closeAndCallback();
+                }
+            }
+            function onCloseClick() {
+                cleanup();
+                closeAndCallback();
+            }
+            function cleanup() {
+                document.removeEventListener('keydown', onKey);
+                thankyouClose.removeEventListener('click', onCloseClick);
+            }
+            document.addEventListener('keydown', onKey);
+            thankyouClose.addEventListener('click', onCloseClick);
+        }
+
+        btnDirectSubmit.addEventListener('click', function () {
+            const cantidad = cantidadEl.value;
+            if (!cantidad || parseFloat(cantidad) <= 0) {
+                alert('Introduce una cantidad válida mayor que 0.');
+                cantidadEl.focus();
+                return;
+            }
+
+            btnDirectSubmit.disabled = true;
+            btnDirectSubmit.textContent = 'Procesando...';
+
+            setTimeout(() => {
+                const formatted = formatCurrency(cantidad);
+                const anonText = anonimaEl.checked ? ' (anónima)' : '';
+                const msg = `Has donado ${formatted} a ${serverProtectoraName}${anonText}. ¡Gracias por tu apoyo!`;
+                const thankyouMessageEl = document.getElementById('thankyouMessage');
+                if (thankyouMessageEl) {
+                    thankyouMessageEl.textContent = msg;
+                }
+
+                showThankYouPopup(function () {
+                });
+
+                btnDirectSubmit.disabled = false;
+                btnDirectSubmit.textContent = 'Donar ahora';
+            }, 800);
+        });
+
+        updateSummary();
+    })();
+</script>

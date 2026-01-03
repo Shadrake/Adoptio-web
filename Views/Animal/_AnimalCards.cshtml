@@ -1,0 +1,45 @@
+﻿@model List<ProyectoAnimales.Models.ViewModels.AnimalListCardDTO>
+
+@foreach (var animal in Model)
+{
+    <a asp-controller="Animal"
+       asp-action="DetallesMascota"
+       asp-route-id="@animal.IdAnimal"
+       class="animals-card-link">
+        <div class="animals-card">
+            <div class="animals-card-photo">
+                @if (animal.Imagen != null)
+                {
+                    <img src="@Url.Action("ObtenerImagenAnimal", "Animal", new { id = animal.IdAnimal })"
+                         alt="@animal.Nombre" />
+                }
+            </div>
+
+            <div class="animals-card-bottom">
+                <div class="animals-card-text">
+                    <p>@animal.Nombre</p>
+                    <p>@(animal.Edad.HasValue ? $"{animal.Edad} años" : "Edad desconocida")</p>
+                </div>
+
+                @{
+                    var genderIcon = Url.Content("~/images/gender/unknown.png");
+                    if (animal.IdSexo.HasValue)
+                    {
+                        if (animal.IdSexo.Value == 1) genderIcon = Url.Content("~/images/gender/male.png");
+                        else if (animal.IdSexo.Value == 2) genderIcon = Url.Content("~/images/gender/female.png");
+                        else genderIcon = Url.Content("~/images/gender/unknown.png");
+                    }
+                }
+                <div class="gender-wrapper" title="Sexo">
+                    <img src="@genderIcon" alt="Sexo" class="gender-icon" />
+                </div>
+
+                @if (animal.Adoptado == true)
+                {
+                    <div class="animals-card-square adoptado"></div>
+                }
+            </div>
+        </div>
+    </a>
+}
+

@@ -1,0 +1,595 @@
+﻿@model ProyectoAnimales.Models.ViewModels.EditarAnimalViewModel
+
+@{
+    ViewData["Title"] = Model.IdAnimal.HasValue ? "Editar animal" : "Crear animal";
+}
+
+<style>
+    body {
+        margin: 0;
+        background-color: #F8E7C9;
+    }
+
+    .editor-page {
+        margin-top: 24px;
+    }
+
+    .editor-container {
+        max-width: 900px;
+        margin: 0 auto 40px;
+        padding: 0 16px 40px;
+        background-color: transparent;
+    }
+
+    .editor-header {
+        margin-bottom: 16px;
+    }
+
+    .editor-header-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .alert {
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .editor-top {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 40px;
+        margin-bottom: 16px;
+    }
+
+    .editor-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 12px 0;
+    }
+
+    .editor-form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+        max-width: 260px;
+    }
+
+        .editor-form-group label {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+    .editor-input,
+    .editor-select {
+        border: 1px solid #000;
+        height: 26px;
+        padding: 2px 6px;
+        font-size: 13px;
+        background-color: #ffffff;
+    }
+
+        .editor-input::placeholder {
+            color: #777;
+            font-size: 12px;
+        }
+
+    .editor-sex-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+
+    .editor-sex-label {
+        margin-right: 4px;
+    }
+
+    .editor-sex-option {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .editor-upload-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    .editor-upload-label {
+        font-size: 13px;
+    }
+
+    .editor-upload-btn {
+        padding: 4px 10px;
+        border: 1px solid #000;
+        background-color: #f2f2f2;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+        .editor-upload-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+    .current-image {
+        max-width: 150px;
+        max-height: 150px;
+        margin-top: 10px;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .editor-buttons-row-top {
+        justify-content: flex-end;
+        margin-top: 18px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .editor-btn {
+        padding: 6px 20px;
+        border: 1px solid #000;
+        font-size: 13px;
+        cursor: pointer;
+        background-color: #F4C27A;
+        color: black;
+        border-radius: 4px;
+    }
+
+        .editor-btn:hover {
+            background-color: #E6B26D;
+        }
+
+    .editor-btn-secondary {
+        background-color: #E59F71;
+        color: #000;
+    }
+
+        .editor-btn-secondary:hover {
+            background-color: #D88C57;
+        }
+
+
+    .editor-separator {
+        border: none;
+        border-top: 1px solid #000;
+        margin: 20px 0 16px;
+    }
+
+    .editor-bottom-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 12px 0;
+    }
+
+    .editor-bottom {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 40px;
+        margin-bottom: 20px;
+    }
+
+    .editor-form-group-wide {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+        max-width: 280px;
+    }
+
+    .editor-textarea {
+        border: 1px solid #000;
+        min-height: 80px;
+        padding: 4px 6px;
+        font-size: 13px;
+        background-color: #ffffff;
+        resize: vertical;
+    }
+
+    .editor-adopt-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+
+        .editor-adopt-row label {
+            margin: 0;
+        }
+
+    .editor-buttons-row-bottom {
+        justify-content: flex-end;
+        display: flex;
+        gap: 8px;
+    }
+
+    .editor-btn-large {
+        padding: 8px 30px;
+        border: 1px solid #000;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: #F4C27A;
+        color: black;
+        border-radius: 4px;
+    }
+
+        .editor-btn-large:hover {
+            background-color: #E6B26D;
+        }
+
+    .editor-btn-large-secondary {
+        background-color: #E59F71;
+        color: #000;
+    }
+
+        .editor-btn-large-secondary:hover {
+            background-color: #D88C57;
+        }
+
+    @@media (max-width: 900px) {
+        .editor-container {
+            padding: 0 12px 24px;
+        }
+
+        .editor-top,
+        .editor-bottom {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .editor-upload-section {
+        margin-bottom: 16px;
+    }
+
+    .current-image-preview {
+        max-width: 150px;
+        max-height: 150px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .upload-label-small {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+    }
+</style>
+
+<section class="editor-page">
+    <div class="editor-container">
+
+        <div class="editor-header">
+            <h1 class="editor-header-title">@(Model.IdAnimal.HasValue ? "Editar animal" : "Crear animal")</h1>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+        }
+
+        <form asp-controller="Protectora" asp-action="GuardarAnimal" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="IdAnimal" />
+            <input type="hidden" asp-for="IdProtectora" />
+
+            <div class="editor-top">
+
+                <div>
+                    <h2 class="editor-section-title">Datos principales</h2>
+
+                    <div class="editor-form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input id="nombre" asp-for="Nombre" class="editor-input" required />
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="especie">Especie:</label>
+                        <select id="especie" asp-for="FkidTipoAnimal" class="editor-select">
+                            <option value="">Seleccionar...</option>
+                            @if (Model.TiposAnimal != null)
+                            {
+                                @foreach (var tipo in Model.TiposAnimal)
+                                {
+                                    <option value="@tipo.IdTipoAnimal">@tipo.TipoAnimal</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" asp-for="FkidSexo" class="editor-select">
+                            <option value="">Seleccionar...</option>
+                            @if (Model.Sexos != null)
+                            {
+                                @foreach (var sexo in Model.Sexos)
+                                {
+                                    <option value="@sexo.IdSexo">@sexo.Sexo</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="fnac">Fecha de nacimiento:</label>
+                        <input id="fnac" type="date" asp-for="FechaNacimiento" class="editor-input"
+                               value="@(Model.FechaNacimiento.HasValue? Model.FechaNacimiento.Value.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="flleg">Fecha de llegada:</label>
+                        <input id="flleg" type="date" asp-for="FechaLlegadaAprotectora" class="editor-input"
+                               value="@(Model.FechaLlegadaAprotectora.HasValue? Model.FechaLlegadaAprotectora.Value.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="editor-section-title">Imágenes y adjuntos</h2>
+
+                    <div class="editor-upload-section">
+                        <div class="editor-upload-row">
+                            <span class="editor-upload-label">Imagen principal:</span>
+                        </div>
+                        <input id="imagenPrincipal" type="file" name="imagenPrincipal" accept="image/*" class="editor-input" style="max-width: 100%;" onchange="previewImage(this, 'previewPrincipal', 'existingPrincipal')" />
+
+                        <div>
+                            <img id="previewPrincipal" class="current-image-preview" style="display:none;" alt="Previsualización imagen principal" />
+
+                            @if (ViewBag.TienePrincipal == true && Model.IdAnimal.HasValue)
+                            {
+                                <img id="existingPrincipal" src="@Url.Content($"~/images/animales/{Model.IdAnimal}/principal.jpg?v={DateTime.UtcNow.Ticks}")"
+                                     alt="Imagen principal actual"
+                                     class="current-image-preview"
+                                     onerror="this.style.display='none'" />
+                                <p id="existingPrincipalLabel" class="upload-label-small">✓ Imagen actual cargada</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="editor-upload-section">
+                        <div class="editor-upload-row">
+                            <span class="editor-upload-label">Imagen adicional 1:</span>
+                        </div>
+                        <input id="imagen1" type="file" name="imagen1" accept="image/*" class="editor-input" style="max-width: 100%;" onchange="previewImage(this, 'preview1', 'existingFoto1')" />
+
+                        <div>
+                            <img id="preview1" class="current-image-preview" style="display:none;" alt="Previsualización foto 1" />
+
+                            @if (ViewBag.TieneFoto1 == true && Model.IdAnimal.HasValue)
+                            {
+                                <img id="existingFoto1" src="@Url.Content($"~/images/animales/{Model.IdAnimal}/foto1.jpg?v={DateTime.UtcNow.Ticks}")"
+                                     alt="Foto 1"
+                                     class="current-image-preview"
+                                     onerror="this.style.display='none'" />
+                                <p id="existingFoto1Label" class="upload-label-small">✓ Imagen actual cargada</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="editor-upload-section">
+                        <div class="editor-upload-row">
+                            <span class="editor-upload-label">Imagen adicional 2:</span>
+                        </div>
+                        <input id="imagen2" type="file" name="imagen2" accept="image/*" class="editor-input" style="max-width: 100%;" onchange="previewImage(this, 'preview2', 'existingFoto2')" />
+
+                        <div>
+                            <img id="preview2" class="current-image-preview" style="display:none;" alt="Previsualización foto 2" />
+
+                            @if (ViewBag.TieneFoto2 == true && Model.IdAnimal.HasValue)
+                            {
+                                <img id="existingFoto2" src="@Url.Content($"~/images/animales/{Model.IdAnimal}/foto2.jpg?v={DateTime.UtcNow.Ticks}")"
+                                     alt="Foto 2"
+                                     class="current-image-preview"
+                                     onerror="this.style.display='none'" />
+                                <p id="existingFoto2Label" class="upload-label-small">✓ Imagen actual cargada</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="editor-upload-section">
+                        <div class="editor-upload-row">
+                            <span class="editor-upload-label">Imagen adicional 3:</span>
+                        </div>
+                        <input id="imagen3" type="file" name="imagen3" accept="image/*" class="editor-input" style="max-width: 100%;" onchange="previewImage(this, 'preview3', 'existingFoto3')" />
+
+                        <div>
+                            <img id="preview3" class="current-image-preview" style="display:none;" alt="Previsualización foto 3" />
+
+                            @if (ViewBag.TieneFoto3 == true && Model.IdAnimal.HasValue)
+                            {
+                                <img id="existingFoto3" src="@Url.Content($"~/images/animales/{Model.IdAnimal}/foto3.jpg?v={DateTime.UtcNow.Ticks}")"
+                                     alt="Foto 3"
+                                     class="current-image-preview"
+                                     onerror="this.style.display='none'" />
+                                <p id="existingFoto3Label" class="upload-label-small">✓ Imagen actual cargada</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="editor-upload-section">
+                        <div class="editor-upload-row">
+                            <span class="editor-upload-label">Imagen adicional 4:</span>
+                        </div>
+                        <input id="imagen4" type="file" name="imagen4" accept="image/*" class="editor-input" style="max-width: 100%;" onchange="previewImage(this, 'preview4', 'existingFoto4')" />
+
+                        <div>
+                            <img id="preview4" class="current-image-preview" style="display:none;" alt="Previsualización foto 4" />
+
+                            @if (ViewBag.TieneFoto4 == true && Model.IdAnimal.HasValue)
+                            {
+                                <img id="existingFoto4" src="@Url.Content($"~/images/animales/{Model.IdAnimal}/foto4.jpg?v={DateTime.UtcNow.Ticks}")"
+                                     alt="Foto 4"
+                                     class="current-image-preview"
+                                     onerror="this.style.display='none'" />
+                                <p id="existingFoto4Label" class="upload-label-small">✓ Imagen actual cargada</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="editor-buttons-row-top">
+                        <button type="button" class="editor-btn editor-btn-secondary"
+                                onclick="window.location.href='@Url.Action("EditarListaAnimales", "Protectora")'">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="editor-btn">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="editor-separator" />
+
+            <h2 class="editor-bottom-title">Otros datos</h2>
+
+            <div class="editor-bottom">
+
+                <div>
+                    <div class="editor-form-group">
+                        <label for="chip">Chip iden.:</label>
+                        <input id="chip" asp-for="ChipIdentificacion" class="editor-input" />
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="tamano">Tamaño:</label>
+                        <select id="tamano" asp-for="FkidTamano" class="editor-select">
+                            <option value="">Seleccionar...</option>
+                            @if (Model.Tamanos != null)
+                            {
+                                @foreach (var tamano in Model.Tamanos)
+                                {
+                                    <option value="@tamano.IdTamano">@tamano.Tamano</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="editor-form-group-wide">
+                        <label>Aptitud con niños:</label>
+                        <div class="editor-adopt-row">
+                            <label>
+                                <input type="radio" asp-for="AptitudNinos" value="true" />
+                                Sí
+                            </label>
+                            <label>
+                                <input type="radio" asp-for="AptitudNinos" value="false" />
+                                No
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="editor-form-group-wide">
+                        <label>Aptitud con animales:</label>
+                        <div class="editor-adopt-row">
+                            <label>
+                                <input type="radio" asp-for="AptitudOtrosAnimales" value="true" />
+                                Sí
+                            </label>
+                            <label>
+                                <input type="radio" asp-for="AptitudOtrosAnimales" value="false" />
+                                No
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="editor-adopt-row">
+                        <label>Adoptado:</label>
+                        <label>
+                            <input type="radio" asp-for="Adoptado" value="true" />
+                            Sí
+                        </label>
+                        <label>
+                            <input type="radio" asp-for="Adoptado" value="false" />
+                            No
+                        </label>
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="textoAdoptado">Texto de la adopción (opcional):</label>
+                        <textarea id="textoAdoptado" asp-for="TextoAdoptado" class="editor-textarea" placeholder="Opcional"></textarea>
+                        <span asp-validation-for="TextoAdoptado" class="text-danger"></span>
+                    </div>
+
+                    <div class="editor-form-group">
+                        <label for="salud">Salud:</label>
+                        <select id="salud" asp-for="FkidEstadoSaludAnimal" class="editor-select">
+                            <option value="">Seleccionar...</option>
+                            @if (Model.EstadosSalud != null)
+                            {
+                                @foreach (var estado in Model.EstadosSalud)
+                                {
+                                    <option value="@estado.IdEstadoSalud">@estado.EstadoSalud</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="editor-form-group-wide">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" asp-for="OtraInfo" class="editor-textarea"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor-buttons-row-bottom">
+                <button type="button" class="editor-btn-large editor-btn-large-secondary"
+                        onclick="window.location.href='@Url.Action("EditarListaAnimales", "Protectora")'">
+                    Cancelar
+                </button>
+                <button type="submit" class="editor-btn-large">Guardar</button>
+            </div>
+        </form>
+
+    </div>
+</section>
+
+<script>
+    function previewImage(input, previewId, existingId) {
+        const file = input.files && input.files[0];
+        const preview = document.getElementById(previewId);
+        const existing = existingId ? document.getElementById(existingId) : null;
+        const existingLabel = existingId ? document.getElementById(existingId + "Label") : null;
+
+        if (!file) {
+            if (preview) { preview.style.display = 'none'; preview.src = ''; }
+            if (existing) { existing.style.display = ''; }
+            if (existingLabel) { existingLabel.style.display = ''; }
+            return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+            if (preview) { preview.style.display = 'none'; }
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            if (preview) {
+                preview.src = e.target.result;
+                preview.style.display = '';
+            }
+            if (existing) { existing.style.display = 'none'; }
+            if (existingLabel) { existingLabel.style.display = 'none'; }
+        };
+        reader.readAsDataURL(file);
+    }
+</script>

@@ -1,0 +1,429 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var user = HttpContextAccessor?.HttpContext?.User;
+    bool isAuthenticated = user?.Identity?.IsAuthenticated == true;
+
+    string userName = isAuthenticated
+        ? (user?.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value ?? "")
+        : "";
+
+    string userRole = isAuthenticated
+        ? (user?.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "")
+        : "";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Proyecto Animales</title>
+
+    <style>
+        :root {
+            --coral-energy: #D36B5E;
+            --warn-honey: #F8E7C9;
+            --peachy-vibes: #E59F71;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .home-topbar {
+            background-color: var(--coral-energy);
+            padding: 0.16rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .home-topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .home-logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        .home-name img {
+            height: 75px;
+            width: auto;
+        }
+
+        .home-topbar-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .home-access-btn {
+            background-color: var(--warn-honey);
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            height: 32px;
+        }
+
+            .home-access-btn:hover {
+                background-color: #e1c39f;
+            }
+
+        .home-main-nav {
+            position: sticky;
+            top: 70px;
+            width: 100%;
+            background-color: var(--peachy-vibes);
+            padding: 5px 0;
+            z-index: 999;
+        }
+
+        .home-nav-list {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .home-nav-item > a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 6px 12px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+            .home-nav-item > a:hover {
+                background-color: var(--coral-energy);
+                color: #fff;
+                border-radius: 4px;
+            }
+
+        .home-footer-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: auto;
+            position: relative;
+        }
+
+        .footer-bar {
+            width: 100%;
+            margin: 0;
+        }
+
+        .sunset {
+            background-color: #FFC98B;
+            height: 15px;
+        }
+
+        .warn-honey {
+            background-color: #F8E7C9;
+            height: 15px;
+        }
+
+        .coral {
+            background-color: #D36B5E;
+            width: 100%;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .home-footer-logo-circle {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--coral-energy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+            .home-footer-logo-circle img {
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+            }
+
+        .footer-legal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+
+        .footer-legal-link {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+            .footer-legal-link:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+                transform: translateY(-2px);
+            }
+
+        .footer-separator {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding: 0;
+        }
+
+            .footer-copyright p {
+                margin: 0;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+        main {
+            flex: 1;
+            margin-top: 70px;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 200px;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+            .user-dropdown.show {
+                display: block;
+            }
+
+            .user-dropdown a {
+                padding: 12px 16px;
+                text-decoration: none;
+                color: #333;
+                display: block;
+                transition: background-color 0.3s;
+                font-size: 14px;
+            }
+
+                .user-dropdown a:hover {
+                    background-color: #F8E7C9;
+                }
+
+        .user-dropdown-divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 5px 0;
+        }
+
+        .logout-link {
+            color: #D36B5E !important;
+            font-weight: 500;
+        }
+
+        .user-menu-container {
+            position: relative;
+        }
+
+        .user-menu-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--warn-honey);
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            height: 32px;
+        }
+
+        .user-menu-icon {
+            transition: transform 0.3s;
+        }
+
+        .user-menu-button:hover {
+            background-color: #f1d0a7;
+        }
+
+            .user-menu-button:hover .user-menu-icon {
+                transform: rotate(180deg);
+            }
+    </style>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="home-topbar">
+        <div class="home-topbar-inner">
+            <a asp-controller="Home" asp-action="Index" class="home-logo">
+                <img src="~/images/AdoptioLogo.png" alt="Logo" />
+            </a>
+
+            <a asp-controller="Home" asp-action="Index" class="home-name">
+                <img src="~/images/Adoptio.png" alt="Nombre Página" />
+            </a>
+
+            <div class="home-topbar-buttons">
+                @if (isAuthenticated)
+                {
+                    <div class="user-menu-container">
+                        <button class="user-menu-button" type="button" onclick="toggleUserMenu(event)">
+                            <span>Hola, @userName</span>
+                            <svg class="user-menu-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 11l-5-5h10l-5 5z" />
+                            </svg>
+                        </button>
+
+                        <div class="user-dropdown" id="userDropdown">
+                            @if (userRole == "Cliente")
+                            {
+                                <a asp-controller="Account" asp-action="EditarUsuario">Editar Perfil</a>
+                                <div class="user-dropdown-divider"></div>
+                                <a asp-controller="Account" asp-action="Logout" class="logout-link">Cerrar Sesión</a>
+                            }
+                            else if (userRole == "Protectora")
+                            {
+                                <a asp-controller="Account" asp-action="EditarProtectora">Editar Perfil Protectora</a>
+                                <a asp-controller="Protectora" asp-action="EditarListaAnimales">Añadir/Editar Animales</a>
+                                <div class="user-dropdown-divider"></div>
+                                <a asp-controller="Account" asp-action="Logout" class="logout-link">Cerrar Sesión</a>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="home-access-btn">Acceso</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <nav class="home-main-nav">
+        <ul class="home-nav-list">
+            <li class="home-nav-item">
+                <a asp-controller="Home" asp-action="Index">Página inicial</a>
+            </li>
+            <li class="home-nav-item">
+                <a asp-controller="Animal" asp-action="Animales">Animales</a>
+            </li>
+            <li class="home-nav-item">
+                <a asp-controller="Protectora" asp-action="ListaProtectora">Protectoras</a>
+            </li>
+            <li class="home-nav-item">
+                <a asp-controller="Home" asp-action="SobreNosotros">Sobre nosotros</a>
+            </li>
+            <li class="home-nav-item">
+                <a asp-controller="Home" asp-action="Contacto">Contacto</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="home-footer-wrapper">
+        <div class="home-footer-logo-circle">
+            <img src="~/images/AdoptioLogo.png" alt="Logo" />
+        </div>
+
+        <div class="footer-bar sunset"></div>
+        <div class="footer-bar warn-honey"></div>
+
+        <div class="footer-bar coral">
+            <div class="footer-legal">
+                <a asp-controller="Legal" asp-action="AvisoLegal" class="footer-legal-link">Aviso Legal</a>
+                <span class="footer-separator">•</span>
+                <a asp-controller="Legal" asp-action="PoliticaPrivacidad" class="footer-legal-link">Política de Privacidad</a>
+                <span class="footer-separator">•</span>
+                <a asp-controller="Legal" asp-action="PoliticaCookies" class="footer-legal-link">Política de Cookies</a>
+                <span class="footer-separator">•</span>
+                <a asp-controller="Legal" asp-action="TerminosCondiciones" class="footer-legal-link">Términos y Condiciones</a>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; @DateTime.Now.Year Adoptio - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        function toggleUserMenu(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('show');
+            }
+        }
+
+        window.addEventListener('click', function (e) {
+            if (!e.target.closest('.user-menu-container')) {
+                const dropdown = document.getElementById('userDropdown');
+                if (dropdown) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

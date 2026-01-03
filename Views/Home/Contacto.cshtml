@@ -1,0 +1,273 @@
+﻿@{
+    ViewData["Title"] = "Contacto";
+}
+
+<style>
+
+    :root { 
+        --coral-energy: #D36B5E; 
+        --peachy-vibes: #E59F71; 
+        --golden-glow: #F4C27A; 
+        --sunset: #FFC98B;
+        --warm-honey: #F8E7C9; 
+
+        --ink: #121212; 
+        --ink-2: rgba(18,18,18,0.74); 
+        --border: rgba(18,18,18,0.55);
+        --border-soft: rgba(18,18,18,0.22); 
+        --ring: 0 0 0 3px rgba(211,107,94,0.28);
+    }
+
+    .contact-page {
+        min-height: calc(100vh - 140px);
+        padding: 64px 16px 44px;
+        background-color: var(--warm-honey); 
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; 
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased; 
+        -moz-osx-font-smoothing: grayscale; 
+    }
+
+    .contact-card {
+        width: 100%;
+        max-width: 900px;
+        background-color: transparent;
+        border-radius: 0px; 
+        box-shadow: none; 
+        padding: 0; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .contact-title {
+        text-align: center;
+        margin: 0 auto 16px; 
+        width: fit-content; 
+        display: inline-flex; 
+        align-items: center; 
+        justify-content: center; 
+        padding: 10px 18px; 
+        border-radius: 999px; 
+        background: rgba(255, 255, 255, 0.78); 
+        border: 1px solid rgba(18,18,18,0.10);
+        box-shadow: 0 10px 22px rgba(18,18,18,0.08); 
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px); 
+
+        font-size: 36px; 
+        font-weight: 800; 
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        line-height: 1.08; 
+    }
+
+    .contact-subtitle {
+        text-align: center;
+        margin: 0 auto 28px;
+        font-size: 16px; 
+        color: var(--ink-2);
+        line-height: 1.55; 
+        max-width: 72ch;  
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 0px; 
+        justify-items: center; 
+        width: 100%; 
+    }
+
+    .contact-grid > div:last-child {
+        display: none !important; 
+    }
+
+    .contact-grid > div:first-child { 
+        width: 100%;
+        max-width: 560px;
+        background-color: #ffffff;
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 26px 24px; 
+        box-shadow: 0 12px 28px rgba(18,18,18,0.10);
+    }
+
+    .contact-form-group {
+        margin-bottom: 18px;
+    }
+
+    .contact-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 650; 
+        color: var(--ink);
+    }
+
+    .contact-input,
+    .contact-textarea {
+        width: 100%;
+        border: 1px solid var(--border-soft); 
+        border-radius: 12px;
+        padding: 12px 14px; 
+        font-size: 16px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease, background-color 180ms ease; 
+        box-sizing: border-box;
+        background-color: #fff;
+        color: var(--ink);
+    }
+
+    .contact-input::placeholder,
+    .contact-textarea::placeholder {
+        color: rgba(18,18,18,0.45); 
+    }
+
+    .contact-input:hover,
+    .contact-textarea:hover { 
+        border-color: rgba(18,18,18,0.34);
+    }
+
+    .contact-input:focus,
+    .contact-textarea:focus {
+        border-color: var(--coral-energy);
+        box-shadow: var(--ring);
+    }
+
+    .contact-input:focus-visible,
+    .contact-textarea:focus-visible { 
+        border-color: var(--coral-energy); 
+        box-shadow: var(--ring); 
+    }
+
+    .contact-textarea {
+        min-height: 190px; 
+        resize: vertical;
+        line-height: 1.45; 
+    }
+
+    .contact-button {
+        display: inline-flex;
+        align-items: center; 
+        justify-content: center;
+        background-color: var(--coral-energy);
+        color: #ffffff;
+        border: 1px solid rgba(18,18,18,0.12); 
+        border-radius: 999px;
+        padding: 12px 22px; /
+        font-size: 16px;
+        font-weight: 700; 
+        cursor: pointer;
+        transition: transform 150ms ease, filter 180ms ease, box-shadow 180ms ease, background-color 180ms ease; 
+        box-shadow: 0 10px 20px rgba(211,107,94,0.28);
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    .contact-button:hover {
+        background-color: #c85f53;
+        box-shadow: 0 14px 26px rgba(211,107,94,0.32);
+        transform: translateY(-1px);
+    }
+
+    .contact-button:active {
+        transform: translateY(0) scale(0.99); 
+        box-shadow: 0 10px 20px rgba(211,107,94,0.24); 
+    }
+
+    .contact-button:focus-visible { 
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255,255,255,0.95), 0 0 0 7px rgba(211,107,94,0.35), 0 14px 26px rgba(211,107,94,0.32); 
+    }
+
+    /* IMPORTANTE: usar (doble) @@media */
+    @@media (max-width: 768px) {
+        .contact-card {
+            padding: 0;
+        }
+
+        .contact-title {
+            font-size: 30px;
+            padding: 9px 14px;
+        }
+
+        .contact-subtitle {
+            font-size: 15px;
+        }
+
+        .contact-grid > div:first-child {
+            padding: 22px 18px; 
+            border-radius: 14px;
+        }
+
+        .contact-page { 
+            padding-top: 52px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) { 
+        .contact-input,
+        .contact-textarea,
+        .contact-button { 
+            transition: none !important; 
+        }
+    }
+</style>
+
+<div class="contact-page">
+    <div class="contact-card">
+        <h1 class="contact-title">Contacta con nosotros</h1>
+        <p class="contact-subtitle">
+            Si tienes cualquier duda sobre adopciones, protectoras o el funcionamiento de la web,
+            rellena este formulario y nos pondremos en contacto contigo.
+        </p>
+
+        <div class="contact-grid">
+            <div>
+                <form method="post">
+                    <div class="contact-form-group">
+                        <label class="contact-label" for="Correo">Correo electrónico</label>
+                        <input type="email"
+                               id="Correo"
+                               name="Correo"
+                               class="contact-input"
+                               placeholder="tuemail@ejemplo.com"
+                               required />
+                    </div>
+
+                    <div class="contact-form-group">
+                        <label class="contact-label" for="Mensaje">¿Qué nos quieres decir?</label>
+                        <textarea id="Mensaje"
+                                  name="Mensaje"
+                                  class="contact-textarea"
+                                  placeholder="Cuéntanos en qué podemos ayudarte..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-button">Enviar mensaje</button>
+                </form>
+            </div>
+
+            <div>
+                <h2 class="contact-info-title">¿En qué podemos ayudarte?</h2>
+                <p class="contact-info-text">
+                    Estamos aquí para ayudarte con:
+                </p>
+                <ul class="contact-info-list">
+                    <li>Dudas sobre el proceso de adopción.</li>
+                    <li>Información adicional sobre un animal.</li>
+                    <li>Problemas técnicos con la plataforma.</li>
+                    <li>Consultas para colaborar como protectora.</li>
+                </ul>
+                <p class="contact-info-text" style="margin-top: 14px;">
+                    Intentaremos responderte lo antes posible. 💙
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

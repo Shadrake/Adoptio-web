@@ -1,0 +1,515 @@
+﻿@model ProyectoAnimales.Models.ViewModels.AnimalListViewModel
+
+@{
+    ViewData["Title"] = "Lista de animales";
+}
+
+<style>
+    .animals-page {
+        margin-top: 0;
+        background: linear-gradient(to bottom, #F8E7C9 0%, #FFC98B 100%);
+        min-height: calc(100vh - 60px);
+        padding-bottom: 60px;
+    }
+
+    .animals-hero {
+        background-color: #FFC98B;
+        padding: 32px 48px;
+        text-align: center;
+    }
+
+        .animals-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+    .animals-filters-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 30px 50px;
+    }
+
+    .filtro-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .animals-search-bar {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        width: 100%;
+    }
+
+    .home-field-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+        .home-field-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #D36B5E;
+            margin-bottom: 8px;
+        }
+
+        .home-field-group select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 2px solid #D36B5E;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: auto;
+            line-height: 1.5;
+        }
+
+            .home-field-group select option {
+                padding: 8px;
+                color: #333;
+            }
+
+            .home-field-group select:hover {
+                border-color: #E59F71;
+            }
+
+            .home-field-group select:focus {
+                outline: none;
+                border-color: #F4C27A;
+                box-shadow: 0 0 0 3px rgba(211, 107, 94, 0.1);
+            }
+
+    .animals-search-actions {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .animals-search-btn {
+        padding: 12px 48px;
+        background-color: #D36B5E;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+    }
+
+        .animals-search-btn:hover {
+            background-color: #E59F71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+        }
+
+    .animals-grid {
+        max-width: 1200px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        padding: 0 20px;
+    }
+
+    .animals-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+        .animals-card-link:hover {
+            transform: translateY(-8px);
+        }
+
+            .animals-card-link:hover .animals-card {
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            }
+
+    .animals-card {
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .animals-card-photo {
+        background-color: #f0f0f0;
+        width: 100%;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .animals-card-photo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+            pointer-events: none;
+        }
+
+        .animals-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .gender-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .gender-wrapper {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 8px;
+    }
+
+    .animals-card-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: linear-gradient(135deg, #D36B5E 0%, #E59F71 100%);
+    }
+
+    .animals-card-text p {
+        margin: 0;
+        font-size: 15px;
+        color: #fff;
+        font-weight: 500;
+    }
+
+        .animals-card-text p:first-child {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+    .animals-card-square {
+        width: 28px;
+        height: 28px;
+        background-color: #fff;
+        border-radius: 6px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+    }
+
+        .animals-card-square.adoptado {
+            background-color: transparent;
+            background-image: url('@Url.Content("~/images/gender/tick.png")');
+            background-size: 28px 28px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+    .no-results {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+        font-size: 16px;
+    }
+
+    .btn-cargar-mas {
+        display: inline-block;
+        padding: 14px 40px;
+        background-color: #D36B5E;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+        .btn-cargar-mas:hover {
+            background-color: #E59F71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+    @@media (max-width: 1024px) {
+        .animals-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .animals-search-bar {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .animals-filters-section {
+            padding: 16px 16px 30px;
+        }
+
+        .animals-hero h1 {
+            font-size: 28px;
+        }
+
+        .animals-search-bar {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .animals-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .animals-search-bar {
+            grid-template-columns: 1fr;
+        }
+
+        .animals-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .animals-hero {
+            padding: 24px 16px;
+        }
+
+            .animals-hero h1 {
+                font-size: 20px;
+            }
+    }
+</style>
+
+<section class="animals-page">
+    <div class="animals-hero">
+        <h1>Encuentra tu Compañero</h1>
+    </div>
+
+    <div class="animals-filters-section">
+        <form method="get" asp-action="Animales" asp-controller="Animal" class="filtro-container">
+            <div class="animals-search-bar">
+                <div class="home-field-group">
+                    <label>Animal</label>
+                    <select name="idTipoAnimal">
+                        <option value="">Todos</option>
+                        @foreach (var tipo in Model.TiposAnimal)
+                        {
+                            <option value="@tipo.IdTipoAnimal"
+                                    selected="@(Model.IdTipoAnimalSeleccionado == tipo.IdTipoAnimal)">
+                                @tipo.TipoAnimal
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Tamaño</label>
+                    <select name="idTamano">
+                        <option value="">Todos</option>
+                        @foreach (var tamano in Model.Tamanos)
+                        {
+                            <option value="@tamano.IdTamano"
+                                    selected="@(Model.IdTamanoSeleccionado == tamano.IdTamano)">
+                                @tamano.Tamano
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Sexo</label>
+                    <select name="idSexo">
+                        <option value="">Todos</option>
+                        @foreach (var sexo in Model.Sexos)
+                        {
+                            <option value="@sexo.IdSexo"
+                                    selected="@(Model.IdSexoSeleccionado == sexo.IdSexo)">
+                                @sexo.Sexo
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Edad</label>
+                    <select name="rangoEdad">
+                        <option value="">Todas</option>
+                        <option value="0-1" selected="@(Model.RangoEdadSeleccionado == "0-1")">0 - 1 año</option>
+                        <option value="1-8" selected="@(Model.RangoEdadSeleccionado == "1-8")">1 - 8 años</option>
+                        <option value="8+" selected="@(Model.RangoEdadSeleccionado == "8+")">+8 años</option>
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Provincia</label>
+                    <select name="idProvincia">
+                        <option value="">Todas</option>
+                        @foreach (var provincia in Model.Provincias)
+                        {
+                            <option value="@provincia.IdProvincia"
+                                    selected="@(Model.IdProvinciaSeleccionada == provincia.IdProvincia)">
+                                @provincia.NombreProvincia
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="home-field-group">
+                    <label>Estado de salud</label>
+                    <select name="idEstadoSalud">
+                        <option value="">Todos</option>
+                        @if (Model.EstadosSalud != null)
+                        {
+                            @foreach (var estado in Model.EstadosSalud)
+                            {
+                                <option value="@estado.IdEstadoSalud"
+                                        selected="@(Model.IdEstadoSaludSeleccionado == estado.IdEstadoSalud)">
+                                    @estado.EstadoSalud
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="animals-search-actions">
+                <button type="submit" class="animals-search-btn">Buscar</button>
+            </div>
+        </form>
+
+        <div class="animals-grid">
+            @if (Model.Animales.Any())
+            {
+                @foreach (var animal in Model.Animales)
+                {
+                    <a asp-controller="Animal"
+                       asp-action="DetallesMascota"
+                       asp-route-id="@animal.IdAnimal"
+                       class="animals-card-link">
+                        <div class="animals-card">
+                            <div class="animals-card-photo">
+                                @if (animal.Imagen != null)
+                                {
+                                    <img src="@Url.Action("ObtenerImagenAnimal", "Animal", new { id = animal.IdAnimal })"
+                                         alt="@animal.Nombre" />
+                                }
+                            </div>
+                            <div class="animals-card-bottom">
+                                <div class="animals-card-text">
+                                    <p>@animal.Nombre</p>
+                                    <p>@(animal.Edad.HasValue ? $"{animal.Edad} años" : "Edad desconocida")</p>
+                                </div>
+
+                                @{
+                                    var genderIcon = Url.Content("~/images/gender/unknown.png");
+                                    if (animal.IdSexo.HasValue)
+                                    {
+                                        if (animal.IdSexo.Value == 1) genderIcon = Url.Content("~/images/gender/male.png");
+                                        else if (animal.IdSexo.Value == 2) genderIcon = Url.Content("~/images/gender/female.png");
+                                        else genderIcon = Url.Content("~/images/gender/unknown.png");
+                                    }
+                                }
+
+                                <div class="gender-wrapper" title="Sexo">
+                                    <img src="@genderIcon" alt="Sexo" class="gender-icon" />
+                                </div>
+
+                                @if (animal.Adoptado == true)
+                                {
+                                    <div class="animals-card-square adoptado"></div>
+                                }
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="no-results">
+                    No se encontraron animales con los filtros seleccionados.
+                </div>
+            }
+        </div>
+
+        @if (Model.HayMasPaginas)
+        {
+            <div style="text-align: center; margin-top: 40px;">
+                <button type="button"
+                        class="btn-cargar-mas"
+                        id="btnCargarMas"
+                        data-pagina="@(Model.PaginaActual + 1)"
+                        data-tipo-animal="@Model.IdTipoAnimalSeleccionado"
+                        data-tamano="@Model.IdTamanoSeleccionado"
+                        data-sexo="@Model.IdSexoSeleccionado"
+                        data-rango-edad="@Model.RangoEdadSeleccionado"
+                        data-provincia="@Model.IdProvinciaSeleccionada"
+                        data-estado-salud="@Model.IdEstadoSaludSeleccionado">
+                    Cargar más animales
+                </button>
+            </div>
+        }
+
+        <script>
+            document.getElementById('btnCargarMas')?.addEventListener('click', function() {
+                const btn = this;
+                const pagina = parseInt(btn.getAttribute('data-pagina'));
+
+                const params = new URLSearchParams();
+                if (btn.getAttribute('data-tipo-animal')) params.append('idTipoAnimal', btn.getAttribute('data-tipo-animal'));
+                if (btn.getAttribute('data-tamano')) params.append('idTamano', btn.getAttribute('data-tamano'));
+                if (btn.getAttribute('data-sexo')) params.append('idSexo', btn.getAttribute('data-sexo'));
+                if (btn.getAttribute('data-rango-edad')) params.append('rangoEdad', btn.getAttribute('data-rango-edad'));
+                if (btn.getAttribute('data-provincia')) params.append('idProvincia', btn.getAttribute('data-provincia'));
+                if (btn.getAttribute('data-estado-salud')) params.append('idEstadoSalud', btn.getAttribute('data-estado-salud'));
+                params.append('pagina', pagina);
+
+                btn.textContent = 'Cargando...';
+                btn.disabled = true;
+
+                fetch(`/Animal/CargarMasAnimales?${params.toString()}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        document.querySelector('.animals-grid').insertAdjacentHTML('beforeend', html);
+
+                        btn.setAttribute('data-pagina', pagina + 1);
+                        btn.textContent = 'Cargar más animales';
+                        btn.disabled = false;
+
+                        if (html.trim() === '' || html.indexOf('animals-card') === -1) {
+                            btn.style.display = 'none';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        btn.textContent = 'Error al cargar';
+                    });
+            });
+        </script>
+    </div>
+</section>

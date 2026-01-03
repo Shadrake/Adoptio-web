@@ -1,0 +1,228 @@
+﻿@{
+    ViewData["Title"] = "Pagos";
+}
+
+<style>
+    .pagos-page {
+        margin-top: 24px;
+    }
+
+    .pagos-hero {
+        background-color: #dcdcdc;
+        padding: 24px 48px;
+        text-align: center;
+    }
+
+    .pagos-hero-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .pagos-main {
+        padding: 32px 48px 40px;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 32px;
+        align-items: flex-start;
+    }
+
+    .pagos-methods-title {
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .pagos-methods-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+
+    .pagos-method-btn {
+        padding: 6px 12px;
+        border: 1px solid #000000;
+        background-color: #f2f2f2;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+        .pagos-method-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+    .pagos-line-radio-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0 20px;
+        width: 200px; 
+    }
+
+    .pagos-line {
+        flex: 1;
+        border-top: 1px solid #000000;
+    }
+
+    .pagos-radio {
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+    }
+
+
+    .pagos-section-title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .pagos-field-group {
+        margin-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        max-width: 320px;
+    }
+
+        .pagos-field-group label {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+    .pagos-input,
+    .pagos-select {
+        height: 32px;
+        border: 1px solid #000000;
+        padding: 4px 8px;
+        font-size: 13px;
+        background-color: #ffffff;
+    }
+
+    .pagos-small-row {
+        display: flex;
+        gap: 8px;
+        max-width: 320px;
+        margin-bottom: 16px;
+    }
+
+    .pagos-small-field {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .pagos-small-field label {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+    .pagos-input-small {
+        height: 32px;
+        border: 1px solid #000000;
+        padding: 4px 8px;
+        font-size: 13px;
+        background-color: #ffffff;
+    }
+
+    .pagos-submit-btn {
+        margin-top: 8px;
+        padding: 8px 40px;
+        border: 1px solid #000000;
+        background-color: #dcdcdc;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+        .pagos-submit-btn:hover {
+            background-color: #c5c5c5;
+        }
+
+    .pagos-summary-box {
+        background-color: #dcdcdc;
+        min-height: 320px;
+    }
+
+    @@media (max-width: 900px) {
+        .pagos-main {
+            grid-template-columns: 1fr;
+            padding: 24px 16px 32px;
+        }
+
+        .pagos-hero {
+            padding: 16px;
+        }
+    }
+</style>
+
+<section class="pagos-page">
+
+    <div class="pagos-hero">
+        <p class="pagos-hero-title">
+            ¡Vas a donar a [protectora seleccionada]!
+        </p>
+    </div>
+
+    <div class="pagos-main">
+
+        <div class="pagos-left">
+
+            <h2 class="pagos-methods-title">Métodos de pago</h2>
+
+            <div class="pagos-methods-row">
+                <button class="pagos-method-btn">Paypal</button>
+                <button class="pagos-method-btn">Revolut</button>
+                <button class="pagos-method-btn">Google Pay</button>
+                <button class="pagos-method-btn">Apple Pay</button>
+            </div>
+
+            <div class="pagos-line-radio-row">
+                <div class="pagos-line"></div>
+                <input type="radio" class="pagos-radio" checked />
+                <div class="pagos-line"></div>
+            </div>
+
+            <h3 class="pagos-section-title">Contacto</h3>
+
+            <div class="pagos-field-group">
+                <label for="email">Correo electrónico</label>
+                <input id="email" class="pagos-input" placeholder="Email" />
+            </div>
+
+            <h3 class="pagos-section-title">Datos de tarjeta</h3>
+
+            <div class="pagos-field-group">
+                <label for="tarjeta">Seleccione su tarjeta</label>
+                <select id="tarjeta" class="pagos-select">
+                    <option>Visa</option>
+                    <option>Mastercard</option>
+                    <option>American Express</option>
+                </select>
+            </div>
+
+            <div class="pagos-field-group">
+                <label for="numero">Número de tarjeta</label>
+                <input id="numero" class="pagos-input" placeholder="XXXX-XXXX-XXXX-XXXX" />
+            </div>
+
+            <div class="pagos-small-row">
+                <div class="pagos-small-field">
+                    <label for="mes">Fecha de caducidad</label>
+                    <input id="mes" class="pagos-input-small" placeholder="01" />
+                </div>
+                <div class="pagos-small-field">
+                    <label for="anio">&nbsp;</label>
+                    <input id="anio" class="pagos-input-small" placeholder="2040" />
+                </div>
+                <div class="pagos-small-field">
+                    <label for="cvv">Número de seguridad</label>
+                    <input id="cvv" class="pagos-input-small" placeholder="XXX" />
+                </div>
+            </div>
+
+            <button class="pagos-submit-btn">¡Donar!</button>
+        </div>
+
+        <div class="pagos-summary-box"></div>
+
+    </div>
+</section>

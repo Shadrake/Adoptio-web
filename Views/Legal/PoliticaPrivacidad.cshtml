@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "Política de Privacidad";
+}
+
+<style>
+    .legal-page {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+        .legal-page h1 {
+            font-size: 32px;
+            color: #D36B5E;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .legal-page h2 {
+            font-size: 22px;
+            color: #D36B5E;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .legal-page p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .legal-page ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .legal-page li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .legal-page strong {
+            color: #D36B5E;
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 24px;
+        background-color: #D36B5E;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+        .back-link:hover {
+            background-color: #E59F71;
+        }
+</style>
+
+<div class="legal-page">
+    <h1>Política de Privacidad</h1>
+
+    <p><strong>Última actualización:</strong> @DateTime.Now.ToString("dd/MM/yyyy")</p>
+
+    <h2>1. Responsable del Tratamiento</h2>
+    <p><strong>Identidad:</strong> Adoptio</p>
+    <p><strong>Email de contacto:</strong> privacidad@adoptio.es</p>
+
+    <h2>2. Finalidad del Tratamiento</h2>
+    <p>Los datos personales que recabamos a través de este sitio web serán tratados con las siguientes finalidades:</p>
+    <ul>
+        <li><strong>Usuarios:</strong> Gestión de registro, acceso a funcionalidades, contacto con protectoras y gestión de solicitudes de adopción</li>
+        <li><strong>Protectoras:</strong> Gestión de perfil, publicación de animales, recepción de donaciones y comunicaciones con usuarios</li>
+        <li><strong>Formularios de contacto:</strong> Responder a consultas y peticiones</li>
+        <li><strong>Donaciones:</strong> Gestión y registro de transacciones económicas</li>
+    </ul>
+
+    <h2>3. Base Legal</h2>
+    <p>El tratamiento de tus datos se basa en:</p>
+    <ul>
+        <li>Consentimiento del interesado al registrarse o enviar formularios</li>
+        <li>Ejecución del servicio solicitado (registro, adopción, donaciones)</li>
+        <li>Cumplimiento de obligaciones legales</li>
+    </ul>
+
+    <h2>4. Datos Recogidos</h2>
+    <p>Los datos personales que podemos solicitar incluyen:</p>
+    <ul>
+        <li>Nombre y apellidos</li>
+        <li>Email</li>
+        <li>Teléfono</li>
+        <li>Dirección (para protectoras)</li>
+        <li>Información bancaria (para donaciones, gestionada por pasarela de pago)</li>
+    </ul>
+
+    <h2>5. Conservación de Datos</h2>
+    <p>Tus datos serán conservados mientras mantengas tu cuenta activa y durante el tiempo necesario para cumplir con obligaciones legales. Puedes solicitar la eliminación de tu cuenta en cualquier momento.</p>
+
+    <h2>6. Destinatarios de los Datos</h2>
+    <p>Tus datos podrán ser compartidos con:</p>
+    <ul>
+        <li>Protectoras de animales (solo datos necesarios para gestión de adopciones)</li>
+        <li>Pasarelas de pago (para procesar donaciones)</li>
+        <li>Proveedores de servicios de hosting y mantenimiento</li>
+    </ul>
+
+    <h2>7. Derechos del Usuario</h2>
+    <p>Tienes derecho a:</p>
+    <ul>
+        <li><strong>Acceso:</strong> Conocer qué datos tenemos sobre ti</li>
+        <li><strong>Rectificación:</strong> Corregir datos inexactos</li>
+        <li><strong>Supresión:</strong> Eliminar tus datos</li>
+        <li><strong>Oposición:</strong> Oponerte al tratamiento</li>
+        <li><strong>Portabilidad:</strong> Recibir tus datos en formato estructurado</li>
+        <li><strong>Limitación:</strong> Solicitar la limitación del tratamiento</li>
+    </ul>
+    <p>Para ejercer estos derechos, envía un email a: <strong>privacidad@adoptio.es</strong></p>
+
+    <h2>8. Seguridad</h2>
+    <p>Adoptamos medidas de seguridad técnicas y organizativas para proteger tus datos personales frente a accesos no autorizados, pérdida o alteración.</p>
+
+    <h2>9. Cambios en la Política</h2>
+    <p>Nos reservamos el derecho a modificar esta política de privacidad. Los cambios serán comunicados a través del sitio web.</p>
+
+    <a asp-controller="Home" asp-action="Index" class="back-link">← Volver al inicio</a>
+</div>

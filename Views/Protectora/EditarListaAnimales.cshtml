@@ -1,0 +1,430 @@
+﻿@model List<ProyectoAnimales.Models.ViewModels.AnimalListCardDTO>
+
+@{
+    ViewData["Title"] = "Editar lista de animales";
+}
+
+<style>
+    .editar-animales-page {
+        margin-top: 24px;
+        padding: 24px 48px 40px;
+        background-color: #f2f2f2;
+    }
+
+    .alert {
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .editar-top-row {
+        margin-bottom: 24px;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .editar-add-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border: 1px solid #000000;
+        background-color: #6ba3d4;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+        .editar-add-btn:hover {
+            background-color: #5a8fc4;
+        }
+
+    .editar-add-btn-icon {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .editar-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    .editar-card {
+        display: flex;
+        flex-direction: column;
+        background-color: #ffffff;
+    }
+
+    .editar-card-photo {
+        background-color: #d9d9d9;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .editar-card-photo a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .editar-card-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            max-width: none;
+            transition: transform .35s ease;
+        }
+
+    .editar-card-bottom {
+        background-color: #cfcfcf;
+        padding: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 13px;
+    }
+
+    .editar-card-text p {
+        margin: 0;
+    }
+
+        .editar-card-text p strong {
+            font-size: 13px;
+        }
+
+    .editar-card-text .edad {
+        font-size: 11px;
+        color: #444;
+    }
+
+    .texto-adoptado {
+        font-size: 12px;
+        color: #333;
+        font-style: italic;
+        margin-top: 6px;
+    }
+
+    .texto-adoptado-form textarea {
+        width: 100%;
+        height: 56px;
+        resize: vertical;
+        padding: 6px;
+        font-size: 13px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .texto-adoptado-form button {
+        margin-top: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+        background-color: #6ba3d4;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .texto-adoptado-form button:hover {
+            background-color: #5a8fc4;
+        }
+
+    .editar-card-square {
+        width: 24px;
+        height: 24px;
+        background-color: #e0e0e0;
+    }
+
+        .editar-card-square.adoptado {
+            background-color: #4CAF50;
+        }
+
+    .editar-card-actions {
+        display: flex;
+        gap: 4px;
+        padding: 8px;
+        background-color: #f8f8f8;
+    }
+
+    .editar-card-btn {
+        flex: 1;
+        padding: 6px 12px;
+        border: 1px solid #b3b3b3;
+        background-color: #6ba3d4;
+        color: white;
+        font-size: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+
+        .editar-card-btn:hover {
+            background-color: #5a8fc4;
+        }
+
+    .editar-card-btn-delete {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+        .editar-card-btn-delete:hover {
+            background-color: #c82333;
+        }
+
+    .empty-message {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 40px;
+        font-size: 16px;
+        color: #666;
+    }
+
+    @@media (max-width: 768px) {
+        .editar-animales-page {
+            padding: 16px;
+        }
+
+        .editar-grid {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 100%;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .editar-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    :root {
+        --warm-honey: #F8E7C9;
+        --coral-energy: #D36B5E;
+        --golden-glow: #F4C27A;
+        --peachy-vibes: #E59F71;
+        --ink: #121212;
+        --ink-2: rgba(18,18,18,.74);
+        --border: rgba(18,18,18,.14);
+    }
+
+    .editar-animales-page {
+        background-color: var(--warm-honey);
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+        color: var(--ink);
+        margin-top: 0;
+        padding-top: 32px;
+    }
+
+    .editar-add-btn {
+        background-color: var(--golden-glow);
+        color: var(--ink);
+        border: 1px solid rgba(18,18,18,.18);
+        border-radius: 999px;
+        box-shadow: 0 1px 0 rgba(18,18,18,.06);
+        transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+
+        .editar-add-btn:hover {
+            background-color: var(--golden-glow);
+            filter: brightness(.975);
+            box-shadow: 0 10px 26px rgba(18,18,18,.14);
+        }
+
+        .editar-add-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 14px rgba(18,18,18,.12);
+        }
+
+    .editar-card {
+        background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)), var(--coral-energy);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.18);
+        box-shadow: 0 14px 34px rgba(18,18,18,.12);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+        .editar-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 52px rgba(18,18,18,.18);
+        }
+
+    .editar-card-photo {
+        background-color: rgba(255,255,255,.10);
+    }
+
+    .editar-card_photo img {
+        transition: transform .35s ease;
+    }
+
+    .editar-card:hover .editar-card-photo img {
+        transform: scale(1.02);
+    }
+
+    .editar-card-bottom {
+        background-color: transparent;
+        padding: 12px 14px 10px;
+        align-items: center;
+    }
+
+    .editar-card-text p strong {
+        color: #fff;
+        font-size: 14px;
+        letter-spacing: .2px;
+        text-shadow: 0 1px 0 rgba(18,18,18,.22);
+    }
+
+    .editar-card-text .edad {
+        color: rgba(255,255,255,.88);
+        font-size: 12px;
+    }
+
+    .editar-card-square {
+        background-color: rgba(255,255,255,.90);
+        border-radius: 7px;
+        box-shadow: inset 0 0 0 1px rgba(18,18,18,.10);
+    }
+
+    .editar-card-actions {
+        background-color: transparent;
+        padding: 10px 14px 14px;
+        gap: 10px;
+    }
+
+    .editar-card-btn {
+        background-color: var(--golden-glow);
+        color: var(--ink);
+        border: 1px solid rgba(18,18,18,.18);
+        border-radius: 999px;
+        font-weight: 600;
+        letter-spacing: .2px;
+        box-shadow: 0 1px 0 rgba(18,18,18,.06);
+        transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+
+        .editar-card-btn:hover {
+            background-color: var(--golden-glow);
+            filter: brightness(.97);
+            box-shadow: 0 10px 22px rgba(18,18,18,.14);
+        }
+
+        .editar-card-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 12px rgba(18,18,18,.12);
+        }
+
+    .editar-card-btn-delete {
+        background-color: var(--peachy-vibes);
+        color: var(--ink);
+        border: 1px solid rgba(18,18,18,.18);
+    }
+
+        .editar-card-btn-delete:hover {
+            background-color: var(--peachy-vibes);
+            filter: brightness(.965);
+        }
+
+        .editar-add-btn:focus-visible, .editar-card-btn:focus-visible, .editar-card-btn-delete:focus-visible {
+            outline: 3px solid rgba(255,255,255,.55);
+            outline-offset: 3px;
+        }
+</style>
+
+<section class="editar-animales-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="editar-top-row">
+        <a asp-controller="Protectora" asp-action="EditorCrearAnimales" class="editar-add-btn">
+            <span class="editar-add-btn-icon">+</span>
+            <span>Añadir animal</span>
+        </a>
+    </div>
+
+    <div class="editar-grid">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var animal in Model)
+            {
+                <article class="editar-card">
+                    <div class="editar-card-photo">
+                        @if (animal.Imagen != null)
+                        {
+                            <a asp-controller="Animal"
+                               asp-action="DetallesMascota"
+                               asp-route-id="@animal.IdAnimal"
+                               title="Ver detalles de @animal.Nombre">
+                                <img src="@Url.Action("ObtenerImagenAnimal", "Animal", new { id = animal.IdAnimal })"
+                                     alt="@animal.Nombre" />
+                            </a>
+                        }
+                    </div>
+
+                    <div class="editar-card-bottom">
+                        <div class="editar-card-text">
+                            <p><strong>@animal.Nombre</strong></p>
+                            <p class="edad">@(animal.Edad.HasValue ? $"{animal.Edad} años" : "Edad desconocida")</p>
+                        </div>
+
+                        <div class="editar-card-square @(animal.Adoptado == true ? "adoptado" : "")" title="Estado de adopción"></div>
+                    </div>
+
+                    <div class="editar-card-actions">
+                        <a asp-controller="Protectora"
+                           asp-action="EditorCrearAnimales"
+                           asp-route-id="@animal.IdAnimal"
+                           class="editar-card-btn">Editar</a>
+
+                        <form asp-controller="Protectora"
+                              asp-action="EliminarAnimal"
+                              method="post"
+                              style="flex: 1; margin: 0;"
+                              onsubmit="return confirm('¿Estás seguro de que deseas eliminar este animal?');">
+                            <input type="hidden" name="id" value="@animal.IdAnimal" />
+                            <button type="submit" class="editar-card-btn editar-card-btn-delete" style="width: 100%;">Eliminar</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+                <p>No tienes animales registrados aún.</p>
+                <p>Haz clic en "Añadir animal" para crear uno nuevo.</p>
+            </div>
+        }
+    </div>
+
+</section>

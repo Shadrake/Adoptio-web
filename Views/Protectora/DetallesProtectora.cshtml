@@ -1,0 +1,379 @@
+﻿@model ProyectoAnimales.Models.ViewModels.DetallesProtectoraViewModel
+
+@{
+    ViewData["Title"] = Model.Protectora.Nombre;
+}
+
+<style>
+    .detalles-page {
+        background: linear-gradient(to bottom, #F8E7C9 0%, #FFC98B 100%);
+        min-height: calc(100vh - 60px);
+        padding: 40px 0 60px;
+    }
+
+    .detalles-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    .detalles-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+
+    .galeria-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .imagen-principal {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+        .imagen-principal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .info-section {
+        background: white;
+        padding: 32px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .protectora-nombre {
+        font-size: 36px;
+        font-weight: 700;
+        color: #D36B5E;
+        margin: 0 0 24px 0;
+        text-transform: uppercase;
+    }
+
+    .info-grupo {
+        margin-bottom: 24px;
+    }
+
+        .info-grupo h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #D36B5E;
+            margin: 0 0 12px 0;
+        }
+
+        .info-grupo p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+            margin: 0 0 8px 0;
+        }
+
+    .info-detalle {
+        margin: 8px 0;
+        font-size: 15px;
+        color: #555;
+    }
+
+        .info-detalle strong {
+            color: #D36B5E;
+            font-weight: 600;
+        }
+
+    .btn-donar {
+        display: inline-block;
+        padding: 14px 48px;
+        background-color: #D36B5E;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(211, 107, 94, 0.3);
+        margin-top: 12px;
+    }
+
+        .btn-donar:hover {
+            background-color: #E59F71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 107, 94, 0.4);
+        }
+
+    .donar-note {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #888;
+        font-style: italic;
+    }
+
+    .mapa-container {
+        margin-top: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+        .mapa-container iframe {
+            border: 0;
+            border-radius: 12px;
+        }
+
+    .companeros-section {
+        margin-top: 50px;
+    }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #D36B5E;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .companeros-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .animal-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+        .animal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+    .animal-imagen {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        background: #f0f0f0;
+        overflow: hidden;
+    }
+
+        .animal-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .animal-footer {
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #D36B5E 0%, #E59F71 100%);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .animal-info-text h4 {
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        margin: 0 0 4px 0;
+    }
+
+    .animal-info-text p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0;
+    }
+
+    .animal-status-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+
+        .animal-status-badge.adoptado {
+            background-color: #4CAF50;
+        }
+
+    .no-animales {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+        font-size: 18px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @@media (max-width: 768px) {
+        .detalles-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .companeros-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .protectora-nombre {
+            font-size: 28px;
+        }
+
+        .info-section {
+            padding: 24px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .companeros-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="detalles-page">
+    <div class="detalles-container">
+        <div class="detalles-grid">
+            <div class="galeria-section">
+                <div class="imagen-principal">
+                    @if (Model.Protectora.Imagen != null)
+                    {
+                        <img src="@Url.Action("ObtenerImagenProtectora", "Protectora", new { id = Model.Protectora.IdProtectora })"
+                             alt="@Model.Protectora.Nombre" />
+                    }
+                    else
+                    {
+                        <img src="/images/default/protectora-default.jpg" alt="@Model.Protectora.Nombre" />
+                    }
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h1 class="protectora-nombre">@Model.Protectora.Nombre</h1>
+
+                @if (!string.IsNullOrEmpty(Model.Protectora.Descripcion))
+                {
+                    <div class="info-grupo">
+                        <h3>📝 Descripción</h3>
+                        <p>@Model.Protectora.Descripcion</p>
+                    </div>
+                }
+
+                <div class="info-grupo">
+                    <h3>📞 Información de contacto</h3>
+                    @if (!string.IsNullOrEmpty(Model.Protectora.Direccion))
+                    {
+                        <p class="info-detalle"><strong>Dirección:</strong> @Model.Protectora.Direccion</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Protectora.Telefono))
+                    {
+                        <p class="info-detalle"><strong>Teléfono:</strong> @Model.Protectora.Telefono</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Protectora.Email))
+                    {
+                        <p class="info-detalle"><strong>Email:</strong> @Model.Protectora.Email</p>
+                    }
+                </div>
+
+                <a class="btn-donar" href="@Url.Action("Donacion", "Donacion", new { protectoraId = Model.Protectora.IdProtectora })">
+                    💝 Donar ahora
+                </a>
+
+                @if (string.IsNullOrEmpty(Model.Protectora.NumeroBancario))
+                {
+                    <div class="donar-note">
+                        Esta protectora gestiona donaciones a través de nuestra pasarela de pagos segura.
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Protectora.Direccion))
+                {
+                    <div class="mapa-container">
+                        <iframe width="100%"
+                                height="300"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.Protectora.Direccion + ", " + Model.Protectora.CodigoPostal)&output=embed">
+                        </iframe>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <section class="companeros-section">
+            <h2 class="section-title">🐾 Compañeros de la protectora (@Model.Animales.Count)</h2>
+
+            @if (Model.Animales.Any())
+            {
+                <div class="companeros-grid">
+                    @foreach (var animal in Model.Animales)
+                    {
+                        <a href="@Url.Action("DetallesMascota", "Animal", new { id = animal.IdAnimal })" class="animal-card">
+                            <div class="animal-imagen">
+                                @if (animal.Imagen != null)
+                                {
+                                    <img src="@Url.Action("ObtenerImagenAnimal", "Animal", new { id = animal.IdAnimal })"
+                                         alt="@animal.Nombre" />
+                                }
+                                else
+                                {
+                                    <img src="/images/default/animal-default.jpg" alt="@animal.Nombre" />
+                                }
+                            </div>
+                            <div class="animal-footer">
+                                <div class="animal-info-text">
+                                    <h4>@animal.Nombre</h4>
+                                    <p>
+                                        @if (animal.Edad.HasValue)
+                                        {
+                                            @($"{animal.Edad} {(animal.Edad == 1 ? "año" : "años")}")
+                                        }
+                                        else
+                                        {
+                                            @("Edad desconocida")
+                                        }
+                                    </p>
+                                </div>
+                                <div class="animal-status-badge @(animal.Adoptado == true ? "adoptado" : "")">
+                                    @if (animal.Adoptado == true)
+                                    {
+                                        <span>✓</span>
+                                    }
+                                    else
+                                    {
+                                        <span>❤️</span>
+                                    }
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="no-animales">
+                    <p>🐶 Esta protectora aún no tiene animales registrados.</p>
+                </div>
+            }
+        </section>
+    </div>
+</div>

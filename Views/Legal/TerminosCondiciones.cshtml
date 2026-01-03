@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Términos y Condiciones";
+}
+
+<style>
+    .legal-page {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+        .legal-page h1 {
+            font-size: 32px;
+            color: #D36B5E;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .legal-page h2 {
+            font-size: 22px;
+            color: #D36B5E;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .legal-page p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .legal-page ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .legal-page li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .legal-page strong {
+            color: #D36B5E;
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 24px;
+        background-color: #D36B5E;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+        .back-link:hover {
+            background-color: #E59F71;
+        }
+</style>
+
+<div class="legal-page">
+    <h1>Términos y Condiciones de Uso</h1>
+
+    <p><strong>Última actualización:</strong> @DateTime.Now.ToString("dd/MM/yyyy")</p>
+
+    <h2>1. Aceptación de los términos</h2>
+    <p>Al acceder y utilizar www.adoptio.es, aceptas estar vinculado por estos Términos y Condiciones. Si no estás de acuerdo, no utilices nuestros servicios.</p>
+
+    <h2>2. Descripción del servicio</h2>
+    <p>Adoptio es una plataforma que conecta a personas interesadas en adoptar animales con protectoras registradas. Ofrecemos:</p>
+    <ul>
+        <li>Listado de animales disponibles para adopción</li>
+        <li>Información sobre protectoras de animales</li>
+        <li>Sistema de contacto entre usuarios y protectoras</li>
+        <li>Plataforma de donaciones</li>
+    </ul>
+
+    <h2>3. Registro de usuarios</h2>
+    <p>Para utilizar ciertas funcionalidades, es necesario registrarse. Los usuarios se comprometen a:</p>
+    <ul>
+        <li>Proporcionar información veraz y actualizada</li>
+        <li>Mantener la confidencialidad de su contraseña</li>
+        <li>No compartir su cuenta con terceros</li>
+        <li>Notificar inmediatamente cualquier uso no autorizado</li>
+    </ul>
+
+    <h2>4. Registro de protectoras</h2>
+    <p>Las protectoras que deseen registrarse deben:</p>
+    <ul>
+        <li>Ser entidades legalmente constituidas</li>
+        <li>Proporcionar documentación veraz sobre los animales</li>
+        <li>Actualizar el estado de los animales (disponible/adoptado)</li>
+        <li>Cumplir con la legislación vigente en materia de protección animal</li>
+    </ul>
+
+    <h2>5. Uso del servicio</h2>
+    <p><strong>Los usuarios se comprometen a:</strong></p>
+    <ul>
+        <li>No utilizar la plataforma con fines fraudulentos o ilegales</li>
+        <li>No publicar contenido ofensivo, difamatorio o falso</li>
+        <li>No suplantar la identidad de otros usuarios</li>
+        <li>Respetar los derechos de propiedad intelectual</li>
+    </ul>
+
+    <h2>6. Proceso de adopción</h2>
+    <p><strong>Importante:</strong> Adoptio es únicamente una plataforma de conexión. El proceso de adopción es responsabilidad exclusiva de la protectora y el adoptante. Nos comprometemos a:</p>
+    <ul>
+        <li>Facilitar el contacto entre las partes</li>
+        <li>Verificar que las protectoras estén registradas legalmente</li>
+    </ul>
+    <p><strong>NO nos hacemos responsables de:</strong></p>
+    <ul>
+        <li>La veracidad de la información sobre los animales</li>
+        <li>El estado de salud o comportamiento de los animales</li>
+        <li>Conflictos entre usuarios y protectoras</li>
+    </ul>
+
+    <h2>7. Donaciones</h2>
+    <p>Las donaciones realizadas a través de nuestra plataforma:</p>
+    <ul>
+        <li>Son voluntarias y no reembolsables</li>
+        <li>Se envían directamente a la protectora seleccionada</li>
+        <li>Son procesadas por pasarelas de pago seguras</li>
+        <li>Adoptio no retiene ningún porcentaje de las donaciones</li>
+    </ul>
+
+    <h2>8. Contenido del usuario</h2>
+    <p>Al publicar contenido (comentarios, fotos, etc.), el usuario otorga a Adoptio una licencia no exclusiva para usar, reproducir y mostrar dicho contenido en la plataforma.</p>
+
+    <h2>9. Propiedad intelectual</h2>
+    <p>Todos los contenidos de la plataforma (diseño, textos, logotipos, código) son propiedad de Adoptio y están protegidos por derechos de autor.</p>
+
+    <h2>10. Suspensión y cancelación</h2>
+    <p>Nos reservamos el derecho a suspender o cancelar cuentas que:</p>
+    <ul>
+        <li>Incumplan estos términos y condiciones</li>
+        <li>Realicen actividades fraudulentas</li>
+        <li>Publiquen contenido inapropiado</li>
+    </ul>
+
+    <h2>11. Limitación de responsabilidad</h2>
+    <p>Adoptio no se hace responsable de:</p>
+    <ul>
+        <li>Daños derivados del uso de la plataforma</li>
+        <li>Interrupciones del servicio por mantenimiento o fallos técnicos</li>
+        <li>Pérdida de datos</li>
+        <li>Actos de terceros (usuarios, protectoras)</li>
+    </ul>
+
+    <h2>12. Modificaciones</h2>
+    <p>Nos reservamos el derecho a modificar estos términos en cualquier momento. Los cambios serán notificados a través del sitio web.</p>
+
+    <h2>13. Legislación aplicable</h2>
+    <p>Estos términos se rigen por la legislación española. Cualquier disputa será resuelta por los tribunales competentes de España.</p>
+
+    <h2>14. Contacto</h2>
+    <p>Para cualquier duda sobre estos términos, contacta con nosotros:</p>
+    <ul>
+        <li><strong>Email:</strong> legal@adoptio.es</li>
+        <li><strong>Teléfono:</strong>+34 6332314568</li>
+    </ul>
+
+    <a asp-controller="Home" asp-action="Index" class="back-link">← Volver al inicio</a>
+</div>
+
